@@ -1,0 +1,85 @@
+"""Rebuild a quality-controlled daily series for the Al-Nashabiyah electronic station.
+
+Priority: (1) days computed directly from raw hourly logger data, after correcting the logger
+clock; (2) the compiled workbook with every diagnosed error fixed or removed; (3) the station's
+Aug-Sep 2026 monthly files.
+"""
+import numpy as np
+import pandas as pd
+
+from . import config as C
+from .fao56 import extraterrestrial_radiation
+
+
+def solar_noon_local(month_period, lon=C.LON, utc_offset=3):
+    """Expected local clock time of solar noon (equation of time, Spencer approximation)."""
+    d = pd.Timestamp(str(month_period) + '-15')
+    B = 2 * np.pi * (d.dayofyear - 81) / 364
+    eot = 9.87 * np.sin(2 * B) - 7.53 * np.cos(B) - 1.5 * np.sin(B)    # minutes
+    return 12 + (utc_offset * 15 - lon) * 4 / 60 - eot / 60
+
+
+def logger_clock_offset(H, threshold=30):
+    """Monthly logger clock error (h): median midpoint of daylight hours minus expected solar noon."""
+    H = H.copy()
+    H['hr'] = H.index.hour
+    rows = {}
+    for m, x in H.groupby(H.index.to_period('M')):
+        mids = []
+        for _, v in x.groupby(x.index.normalize()):
+            on = v[v.Rs > threshold]
+            if len(on) > 3:
+                mids.append(((on.hr.min() - 1) + on.hr.max()) / 2)   # stamps mark end of hour
+        if len(mids) >= 5:
+            rows[str(m)] = np.median(mids) - solar_noon_local(m)
+    return pd.Series(rows, name='clock_offset_h')
+
+
+def daily_from_hourly(H, offsets):
+    """True-calendar-day aggregates from hourly logger data (clock corrected, stamps 01..24)."""
+    off = H.index.to_period('M').astype(str).map(lambda m: int(round(offsets.get(m, 0)))).astype(int)
+    day = (H.index - pd.to_timedelta(off.values + 1, unit='h')).normalize()
+    g = H.groupby(day)
+    D = g.agg(tmax=('Tmax', 'max'), tmin=('Tmin', 'min'), rhmax=('RHmax', 'max'), rhmin=('RHmin', 'min'),
+              u10=('U', 'mean'), rs_w=('Rs', 'mean'), sun_min=('SUN', 'sum'), rain=('P', 'sum'), n_hours=('T', 'size'))
+    D = D[D.n_hours >= 23]
+    D['sun_h'] = D.pop('sun_min') / 60
+    return D.drop(columns='n_hours')
+
+
+def fix_master(M):
+    """Apply every diagnosed correction to the compiled workbook."""
+    M = M[['tmax', 'tmin', 'rhmax', 'rhmin', 'u10', 'rs_w', 'sun_h', 'rain']].copy()
+    a, b = C.SHIFTED_PERIOD
+    m = (M.index >= a) & (M.index <= b)
+    shifted = M[m].shift(-1, freq='D')                 # value labelled D belongs to D-1
+    M = pd.concat([M[~m], shifted]).sort_index()
+    M = M[~M.index.duplicated(keep='last')]
+    M['source'] = np.where((M.index >= pd.Timestamp(a) - pd.Timedelta(days=1)) & (M.index < pd.Timestamp(b)),
+                           'workbook, date shifted -1 d', 'workbook')
+    months = M.index.to_period('M').astype(str)
+    M.loc[months.isin(C.BAD_WIND_MONTHS), 'u10'] = np.nan
+    M.loc[(M.index >= C.FAKE_SUNSHINE[0]) & (M.index <= C.FAKE_SUNSHINE[1]), 'sun_h'] = np.nan
+    M.loc[M.index < C.RAIN_GAUGE_OK_FROM, 'rain'] = np.nan
+    return M
+
+
+def build_series(H, master, monthly2026):
+    offsets = logger_clock_offset(H)
+    raw = daily_from_hourly(H, offsets.to_dict())
+    raw.loc[raw.index < C.RAIN_GAUGE_OK_FROM, 'rain'] = np.nan
+    raw['source'] = 'raw logger (hourly)'
+    fixed = fix_master(master)
+    m26 = monthly2026[['tmax', 'tmin', 'rhmax', 'rhmin', 'u10', 'rs_w', 'sun_h', 'rain']].copy()
+    m26['source'] = 'station monthly file 2026'
+    out = raw.combine_first(fixed).combine_first(m26)
+    out = out.loc['2024-01-01':]
+    cols = ['tmax', 'tmin', 'rhmax', 'rhmin', 'u10', 'rs_w', 'sun_h']
+    out.loc[out.index.isin(pd.to_datetime(C.BAD_DAYS)), cols] = np.nan
+    _, N = extraterrestrial_radiation(out.index.dayofyear.values, C.LAT)
+    out.loc[out.sun_h > N + 0.1, 'sun_h'] = np.nan
+    out['rs_mj'] = out.rs_w * 0.0864                    # 24-h mean W/m2 -> MJ m-2 d-1
+    out['flag_rs'] = out.index.to_period('M').astype(str).map(C.RS_LOW_MONTHS).fillna('')
+    out['flag_wind'] = np.where(out.u10.isna(), 'removed', '')
+    out['flag_rain'] = np.where(out.index < C.RAIN_GAUGE_OK_FROM, 'gauge faulty', '')
+    return out, offsets
