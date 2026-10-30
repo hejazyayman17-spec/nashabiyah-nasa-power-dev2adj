@@ -1,0 +1,6 @@
+,bias_%,RMSE,bias_%_DJF,bias_%_JJA_SON
+"raw (pressure of cell, z=1072)",-0.362,0.629,-14.348,9.164
+"raw (pressure of station, z=618)",0.007,0.654,-14.603,10.122
+"elevation only (T, Tdew, pressure)",12.651,0.804,6.533,19.743
+elevation + wind,1.676,0.501,-6.015,6.336
+empirical monthly (full),-1.036,0.462,-8.352,0.144
