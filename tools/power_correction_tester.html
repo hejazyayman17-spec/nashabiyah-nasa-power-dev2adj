@@ -1,0 +1,279 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>مختبر تصحيح بيانات ناسا</title>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/xlsx/0.18.5/xlsx.full.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/Chart.js/4.4.1/chart.umd.min.js"></script>
+<style>
+:root{--bg:#f6f7f4;--card:#fff;--ink:#1d2a24;--muted:#5d6b63;--line:#dfe5df;--accent:#1f6b52;--accent2:#c2602e;--warn:#fff4e5;--warnline:#e8b46b;--ok:#e9f5ef}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#141a17;--card:#1c2420;--ink:#e6ece8;--muted:#9fb0a6;--line:#2c3832;--accent:#4fb08b;--accent2:#e08a55;--warn:#33291b;--warnline:#8a6a3a;--ok:#1d3229}}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.6 "Segoe UI",Tahoma,Arial,sans-serif}
+.wrap{max-width:1100px;margin:0 auto;padding:20px 16px 40px}
+h1{font-size:22px;margin:0 0 4px}
+.sub{color:var(--muted);margin:0 0 18px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:16px;margin-bottom:14px}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:12px}
+label{display:block;font-size:13px;color:var(--muted);margin-bottom:4px}
+input,select{width:100%;padding:8px 10px;border:1px solid var(--line);border-radius:7px;background:var(--bg);color:var(--ink);font:inherit}
+button{padding:9px 16px;border:0;border-radius:7px;background:var(--accent);color:#fff;font:inherit;cursor:pointer}
+button.alt{background:transparent;color:var(--accent);border:1px solid var(--accent)}
+button:disabled{opacity:.5;cursor:default}
+.row{display:flex;gap:10px;flex-wrap:wrap;align-items:center;margin-top:12px}
+.note{border-radius:8px;padding:10px 12px;font-size:14px;margin-top:12px}
+.note.warn{background:var(--warn);border:1px solid var(--warnline)}
+.note.ok{background:var(--ok);border:1px solid var(--accent)}
+.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px}
+.stat{border:1px solid var(--line);border-radius:8px;padding:10px}
+.stat b{display:block;font-size:20px}
+.stat span{color:var(--muted);font-size:13px}
+.tablewrap{overflow:auto;max-height:420px;border:1px solid var(--line);border-radius:8px}
+table{border-collapse:collapse;width:100%;font-size:13px;white-space:nowrap}
+th,td{padding:6px 8px;border-bottom:1px solid var(--line);text-align:center}
+th{position:sticky;top:0;background:var(--card);z-index:1}
+th.c,td.c{background:var(--ok)}
+.chk{display:flex;gap:8px;align-items:flex-start;font-size:14px;margin-top:10px}
+.chk input{width:auto;margin-top:4px}
+#status{color:var(--muted);font-size:14px}
+canvas{max-height:300px}
+small{color:var(--muted)}
+</style>
+</head>
+<body>
+<div class="wrap">
+<h1>مختبر تصحيح بيانات NASA POWER</h1>
+<p class="sub">صفحة تجريبية: اختر موقعًا وفترة، فتُحمَّل بيانات ناسا اليومية وتُصحَّح بمعادلات بحث النشابية، مع حساب البخر-نتح المرجعي (FAO-56)، والتصدير إلى Excel.</p>
+
+<div class="card">
+  <div class="grid">
+    <div><label for="site">الموقع</label><select id="site"></select></div>
+    <div><label for="lat">خط العرض</label><input id="lat" type="number" step="0.0001"></div>
+    <div><label for="lon">خط الطول</label><input id="lon" type="number" step="0.0001"></div>
+    <div><label for="elev">ارتفاع الموقع (م)</label><input id="elev" type="number" step="1"></div>
+    <div><label for="start">من تاريخ</label><input id="start" type="date"></div>
+    <div><label for="end">إلى تاريخ</label><input id="end" type="date"></div>
+  </div>
+  <label class="chk"><input type="checkbox" id="windExp"> <span>تطبيق معامل الرياح المشتق في النشابية على مواقع أخرى (تجريبي: غير معاير لتلك المواقع)</span></label>
+  <div class="row">
+    <button id="go">تحميل وتصحيح</button>
+    <button id="xls" class="alt" disabled>تحميل Excel</button>
+    <label class="alt" style="margin:0"><input type="file" id="csvfile" accept=".csv" style="display:none"><button class="alt" type="button" onclick="document.getElementById('csvfile').click()">أو رفع ملف CSV من ناسا</button></label>
+    <span id="status"></span>
+  </div>
+  <div id="levelNote"></div>
+</div>
+
+<div class="card" id="resCard" style="display:none">
+  <div class="stats" id="stats"></div>
+  <div style="margin-top:14px"><canvas id="chart"></canvas></div>
+</div>
+
+<div class="card" id="tblCard" style="display:none">
+  <div class="tablewrap"><table id="tbl"></table></div>
+  <p><small>الأعمدة الملونة قيم مصححة. الهطل يُعرض كما تعطيه ناسا دون تصحيح، وقد ثبت في النشابية أنه غير موثوق (نحو ضعف الهطل الفعلي).</small></p>
+</div>
+
+<div class="card">
+  <b>كيف يجري التصحيح</b>
+  <ul>
+    <li><b>داخل خلية الغوطة</b> (الخلية التي تضم النشابية ومطار دمشق): معادلات اليوم من السنة الكاملة للحرارة العظمى والصغرى ونقطة الندى والإشعاع والرياح، ثم Penman-Monteith. الخطأ المتوقع في ET₀ نحو ±0.45 مم/يوم يوميًا، ونحو 5% شهريًا.</li>
+    <li><b>خارج هذه الخلية</b>: تصحيح الارتفاع فقط (الحرارة 6.5°C لكل 1000 م، نقطة الندى 1.8°C لكل 1000 م، والضغط من ارتفاع الموقع). هذا تصحيح فيزيائي عام؛ أما الطبقتان الإقليمية والمحلية فلم تُعايَرا بعد لتلك المناطق.</li>
+    <li>دقة ارتفاع الموقع مهمة: كل 100 م خطأ في الارتفاع = 0.65°C خطأ في الحرارة. الارتفاعات في القائمة تقريبية؛ عدّلها حسب موقعك.</li>
+  </ul>
+  <small>المصدر: مشروع تقييم بيانات NASA POWER وتصحيحها – الهيئة العامة للبحوث العلمية الزراعية، المرحلة الأولى (النشابية). نسخة تجريبية للاختبار فقط.</small>
+</div>
+</div>
+
+<script id="core">
+/* ---------- constants: Al-Nashabiyah phase-1 results ---------- */
+const COEF = {               // c(d) = a0 + a1 cos(wd) + b1 sin(wd) + a2 cos(2wd) + b2 sin(2wd)
+  tmax: {type:'add',  c:[3.158,-0.2035,0.6588,-0.6421,-0.0512]},
+  tmin: {type:'add',  c:[-0.4097,-0.3183,2.2971,-0.1265,-0.1278]},
+  tdew: {type:'add',  c:[1.7696,-2.1174,-1.5815,0.8476,1.0028]},
+  rs:   {type:'mult', c:[0.9749,0.0264,0.0086,0.0119,0.009]},
+  u2:   {type:'mult', c:[0.7211,-0.0795,0.0171,0.0071,0.0062]}
+};
+const GHOUTA_CELL = {lat:67, lon:58};   // MERRA-2 cell indices (0.5 x 0.625 deg) of Al-Nashabiyah
+const LAPSE_T = 0.0065, LAPSE_TD = 0.0018;
+
+const W = 2*Math.PI/365.25;
+function corr(name, doy){const c=COEF[name].c;return c[0]+c[1]*Math.cos(W*doy)+c[2]*Math.sin(W*doy)+c[3]*Math.cos(2*W*doy)+c[4]*Math.sin(2*W*doy);}
+function applyC(name, doy, x){return COEF[name].type==='add'? x+corr(name,doy) : x*corr(name,doy);}
+function inGhouta(lat, lon){return Math.round(lat/0.5)===GHOUTA_CELL.lat && Math.round(lon/0.625)===GHOUTA_CELL.lon;}
+
+/* ---------- FAO-56 ---------- */
+const es = T => 0.6108*Math.exp(17.27*T/(T+237.3));
+function raN(doy, latDeg){
+  const lat=latDeg*Math.PI/180, dr=1+0.033*Math.cos(2*Math.PI*doy/365), d=0.409*Math.sin(2*Math.PI*doy/365-1.39);
+  const ws=Math.acos(-Math.tan(lat)*Math.tan(d));
+  return 24*60/Math.PI*0.0820*dr*(ws*Math.sin(lat)*Math.sin(d)+Math.cos(lat)*Math.cos(d)*Math.sin(ws));
+}
+function et0PM(tmax,tmin,tdew,rs,u2,doy,lat,z){
+  const P=101.3*Math.pow((293-0.0065*z)/293,5.26), g=0.000665*P;
+  const T=(tmax+tmin)/2, esd=(es(tmax)+es(tmin))/2, ea=es(tdew), D=4098*es(T)/Math.pow(T+237.3,2);
+  const rso=(0.75+2e-5*z)*raN(doy,lat), ratio=Math.min(Math.max(rs/rso,0.25),1);
+  const rnl=4.903e-9*(Math.pow(tmax+273.16,4)+Math.pow(tmin+273.16,4))/2*(0.34-0.14*Math.sqrt(ea))*(1.35*ratio-0.35);
+  const rn=0.77*rs-rnl;
+  return (0.408*D*rn+g*900/(T+273)*u2*(esd-ea))/(D+g*(1+0.34*u2));
+}
+function dayOfYear(dt){const s=Date.UTC(dt.getUTCFullYear(),0,0);return Math.floor((dt-s)/86400000);}
+
+/* rows: [{date, tmax,tmin,tdew,rs,ws2m,prec}] ; site:{lat,lon,elev}; cellElev from NASA */
+function correctRows(rows, site, cellElev, windExperimental){
+  const ghouta = inGhouta(site.lat, site.lon);
+  const dz = site.elev - cellElev;
+  return {ghouta, dz, rows: rows.map(r=>{
+    const doy = dayOfYear(r.date), o = {...r, doy};
+    const ok = [r.tmax,r.tmin,r.tdew,r.rs,r.ws2m].every(v=>v!==null && isFinite(v));
+    o.et0_raw = ok ? et0PM(r.tmax,r.tmin,Math.min(r.tdew,r.tmin),r.rs,r.ws2m,doy,site.lat,cellElev) : null;
+    if(!ok){o.tmax_c=o.tmin_c=o.tdew_c=o.rs_c=o.u2_c=o.et0_c=null;return o;}
+    if(ghouta){
+      o.tmax_c=applyC('tmax',doy,r.tmax); o.tmin_c=applyC('tmin',doy,r.tmin);
+      o.tdew_c=Math.min(applyC('tdew',doy,r.tdew),o.tmin_c);
+      o.rs_c=applyC('rs',doy,r.rs); o.u2_c=applyC('u2',doy,r.ws2m);
+    } else {
+      o.tmax_c=r.tmax-LAPSE_T*dz; o.tmin_c=r.tmin-LAPSE_T*dz;
+      o.tdew_c=Math.min(r.tdew-LAPSE_TD*dz,o.tmin_c); o.rs_c=r.rs;
+      o.u2_c = windExperimental ? applyC('u2',doy,r.ws2m) : r.ws2m;
+    }
+    o.et0_c = et0PM(o.tmax_c,o.tmin_c,o.tdew_c,o.rs_c,o.u2_c,doy,site.lat,site.elev);
+    return o;
+  })};
+}
+if (typeof module !== 'undefined') module.exports = {correctRows, et0PM, corr, inGhouta, dayOfYear};
+</script>
+
+<script>
+const SITES = [
+  ['النشابية – محطة البحوث (ريف دمشق)',33.5031,36.4868,618],
+  ['مطار دمشق الدولي',33.4114,36.5156,611],
+  ['دمشق',33.513,36.292,690],
+  ['درعا',32.625,36.106,435],
+  ['السويداء',32.709,36.566,1000],
+  ['القنيطرة',33.126,35.824,940],
+  ['حمص',34.731,36.709,500],
+  ['حماة',35.131,36.757,305],
+  ['سلمية',35.012,37.053,475],
+  ['حلب',36.202,37.134,390],
+  ['إدلب',35.930,36.633,450],
+  ['اللاذقية',35.523,35.791,10],
+  ['طرطوس',34.889,35.887,10],
+  ['الرقة',35.950,39.009,250],
+  ['دير الزور',35.336,40.141,210],
+  ['الحسكة',36.507,40.747,300],
+  ['القامشلي',37.052,41.231,450],
+  ['تدمر',34.551,38.270,400],
+  ['موقع مخصص',33.5,36.5,600]
+];
+const $ = id => document.getElementById(id);
+SITES.forEach((s,i)=>{const o=document.createElement('option');o.value=i;o.textContent=s[0];$('site').appendChild(o);});
+function setSite(i){const s=SITES[i];$('lat').value=s[1];$('lon').value=s[2];$('elev').value=s[3];}
+$('site').onchange=e=>setSite(e.target.value); setSite(0);
+const today=new Date(), y0=new Date(today); y0.setDate(y0.getDate()-7);
+const ys=new Date(y0); ys.setFullYear(ys.getFullYear()-1);
+$('end').value=y0.toISOString().slice(0,10); $('start').value=ys.toISOString().slice(0,10);
+
+let RESULT=null, CHART=null;
+const fmt=(v,d=2)=>v===null||v===undefined||!isFinite(v)?'':Number(v).toFixed(d);
+const status=t=>$('status').textContent=t;
+
+function site(){return {lat:+$('lat').value, lon:+$('lon').value, elev:+$('elev').value, name:SITES[$('site').value][0]};}
+
+async function fetchPower(s, start, end){
+  const p='T2M_MAX,T2M_MIN,T2MDEW,ALLSKY_SFC_SW_DWN,WS2M,PRECTOTCORR';
+  const url=`https://power.larc.nasa.gov/api/temporal/daily/point?parameters=${p}&community=AG&longitude=${s.lon}&latitude=${s.lat}&start=${start.replaceAll('-','')}&end=${end.replaceAll('-','')}&format=JSON`;
+  const r=await fetch(url); if(!r.ok) throw new Error('HTTP '+r.status);
+  const j=await r.json(), P=j.properties.parameter, cellElev=j.geometry.coordinates[2];
+  const v=x=>(x===-999||x===undefined)?null:x;
+  const rows=Object.keys(P.T2M_MAX).map(k=>({date:new Date(Date.UTC(+k.slice(0,4),+k.slice(4,6)-1,+k.slice(6,8))),
+    tmax:v(P.T2M_MAX[k]),tmin:v(P.T2M_MIN[k]),tdew:v(P.T2MDEW[k]),rs:v(P.ALLSKY_SFC_SW_DWN[k]),ws2m:v(P.WS2M[k]),prec:v(P.PRECTOTCORR[k])}));
+  return {rows, cellElev};
+}
+function parseCsv(text){
+  const lines=text.split(/\r?\n/); const em=text.match(/=\s*([\d.]+)\s*meters/); const cellElev=em?+em[1]:null;
+  const ll=text.match(/latitude\s+([-\d.]+)\s+longitude\s+([-\d.]+)/);
+  const hi=lines.findIndex(l=>l.startsWith('YEAR,')); if(hi<0) throw new Error('صيغة الملف غير معروفة');
+  const H=lines[hi].split(','), ix=n=>H.indexOf(n), v=x=>(x===undefined||+x===-999||x==='')?null:+x;
+  const rows=lines.slice(hi+1).filter(l=>l.trim()).map(l=>{const c=l.split(',');
+    const d=new Date(Date.UTC(+c[0],0,1)); d.setUTCDate(+c[1]);
+    return {date:d,tmax:v(c[ix('T2M_MAX')]),tmin:v(c[ix('T2M_MIN')]),tdew:v(c[ix('T2MDEW')]),rs:v(c[ix('ALLSKY_SFC_SW_DWN')]),ws2m:v(c[ix('WS2M')]),prec:ix('PRECTOTCORR')>=0?v(c[ix('PRECTOTCORR')]):null};});
+  return {rows, cellElev, lat: ll?+ll[1]:null, lon: ll?+ll[2]:null};
+}
+
+function render(s, cellElev, res){
+  RESULT={site:s,cellElev,...res};
+  const R=res.rows, valid=R.filter(r=>r.et0_c!==null);
+  const sum=(a,k)=>a.reduce((t,r)=>t+r[k],0), n=valid.length;
+  const lv=$('levelNote');
+  lv.innerHTML = res.ghouta
+    ? `<div class="note ok">الموقع داخل خلية الغوطة: طُبقت معادلات النشابية الكاملة (المستوى 3). ارتفاع خلية ناسا ${fmt(cellElev,0)} م.</div>`
+    : `<div class="note warn">الموقع خارج خلية الغوطة: طُبق تصحيح الارتفاع فقط (فرق الارتفاع ${fmt(res.dz,0)} م، أي ${fmt(-LAPSE_T*res.dz,2)}+°C للحرارة)${$('windExp').checked?' مع معامل الرياح التجريبي':''}. ارتفاع خلية ناسا ${fmt(cellElev,0)} م. الطبقتان الإقليمية والمحلية غير معايرتين لهذه المنطقة بعد.</div>`;
+  $('stats').innerHTML=[
+    ['عدد الأيام',n,''],
+    ['متوسط ET₀ ناسا الخام',fmt(sum(valid,'et0_raw')/n),'مم/يوم'],
+    ['متوسط ET₀ المصحح',fmt(sum(valid,'et0_c')/n),'مم/يوم'],
+    ['مجموع ET₀ المصحح',fmt(sum(valid,'et0_c'),0),'مم'],
+    ['الفرق',fmt(100*(sum(valid,'et0_c')-sum(valid,'et0_raw'))/sum(valid,'et0_raw'),1),'% عن الخام']
+  ].map(x=>`<div class="stat"><b>${x[1]}</b><span>${x[0]} ${x[2]}</span></div>`).join('');
+  const cols=[['date','التاريخ'],['doy','اليوم'],['tmax','العظمى ناسا'],['tmax_c','العظمى مصححة',1],['tmin','الصغرى ناسا'],['tmin_c','الصغرى مصححة',1],
+    ['tdew','الندى ناسا'],['tdew_c','الندى مصححة',1],['rs','الإشعاع ناسا'],['rs_c','الإشعاع مصحح',1],['ws2m','الرياح ناسا'],['u2_c','الرياح مصححة',1],
+    ['prec','الهطل ناسا'],['et0_raw','ET₀ ناسا'],['et0_c','ET₀ مصحح',1]];
+  let h='<tr>'+cols.map(c=>`<th class="${c[2]?'c':''}">${c[1]}</th>`).join('')+'</tr>';
+  h+=R.map(r=>'<tr>'+cols.map(c=>`<td class="${c[2]?'c':''}">${c[0]==='date'?r.date.toISOString().slice(0,10):c[0]==='doy'?r.doy:fmt(r[c[0]])}</td>`).join('')+'</tr>').join('');
+  $('tbl').innerHTML=h;
+  $('resCard').style.display=$('tblCard').style.display='block';
+  if(CHART) CHART.destroy();
+  if(window.Chart){
+    const css=getComputedStyle(document.documentElement);
+    CHART=new Chart($('chart'),{type:'line',data:{labels:R.map(r=>r.date.toISOString().slice(0,10)),
+      datasets:[{label:'ET₀ ناسا الخام',data:R.map(r=>r.et0_raw),borderColor:css.getPropertyValue('--accent2').trim(),pointRadius:0,borderWidth:1.5},
+                {label:'ET₀ مصحح',data:R.map(r=>r.et0_c),borderColor:css.getPropertyValue('--accent').trim(),pointRadius:0,borderWidth:2}]},
+      options:{responsive:true,maintainAspectRatio:false,interaction:{mode:'index',intersect:false},scales:{x:{ticks:{maxTicksLimit:12}},y:{title:{display:true,text:'مم/يوم'}}}}});
+  }
+  $('xls').disabled=false; status('تم.');
+}
+
+$('go').onclick=async()=>{
+  const s=site(); if(!$('start').value||!$('end').value){status('حدد الفترة');return;}
+  status('جارٍ التحميل من ناسا…'); $('go').disabled=true;
+  try{const {rows,cellElev}=await fetchPower(s,$('start').value,$('end').value);
+      render(s,cellElev,correctRows(rows,s,cellElev,$('windExp').checked));}
+  catch(e){status('تعذر التحميل المباشر من ناسا ('+e.message+'). نزّل ملف CSV من موقع ناسا وارفعه بالزر المجاور.');}
+  finally{$('go').disabled=false;}
+};
+$('csvfile').onchange=async e=>{
+  const f=e.target.files[0]; if(!f) return;
+  try{const t=await f.text(), p=parseCsv(t), s=site();
+      if(p.lat!==null){s.lat=p.lat;s.lon=p.lon;$('lat').value=p.lat;$('lon').value=p.lon;}
+      if(p.cellElev===null){status('لم أجد ارتفاع خلية ناسا في ترويسة الملف');return;}
+      render(s,p.cellElev,correctRows(p.rows,s,p.cellElev,$('windExp').checked));}
+  catch(err){status('خطأ في قراءة الملف: '+err.message);}
+  e.target.value='';
+};
+$('xls').onclick=()=>{
+  if(!RESULT||!window.XLSX){status('مكتبة Excel غير محمّلة');return;}
+  const R=RESULT.rows, r2=v=>v===null||!isFinite(v)?null:Math.round(v*100)/100;
+  const data=R.map(r=>({'التاريخ':r.date.toISOString().slice(0,10),'اليوم من السنة':r.doy,
+    'العظمى ناسا °C':r2(r.tmax),'العظمى مصححة °C':r2(r.tmax_c),'الصغرى ناسا °C':r2(r.tmin),'الصغرى مصححة °C':r2(r.tmin_c),
+    'نقطة الندى ناسا °C':r2(r.tdew),'نقطة الندى مصححة °C':r2(r.tdew_c),'الإشعاع ناسا MJ/m2/d':r2(r.rs),'الإشعاع مصحح MJ/m2/d':r2(r.rs_c),
+    'الرياح 2م ناسا m/s':r2(r.ws2m),'الرياح 2م مصححة m/s':r2(r.u2_c),'الهطل ناسا mm (غير مصحح)':r2(r.prec),
+    'ET0 ناسا الخام mm/d':r2(r.et0_raw),'ET0 مصحح mm/d':r2(r.et0_c)}));
+  const s=RESULT.site;
+  const info=[['الموقع',s.name],['خط العرض',s.lat],['خط الطول',s.lon],['ارتفاع الموقع م',s.elev],['ارتفاع خلية ناسا م',RESULT.cellElev],
+    ['مستوى التصحيح',RESULT.ghouta?'معادلات النشابية الكاملة (خلية الغوطة)':'تصحيح الارتفاع فقط'+($('windExp').checked?' + معامل رياح تجريبي':'')],
+    ['ET0','FAO-56 Penman-Monteith؛ ضغط الهواء من ارتفاع الموقع'],
+    ['المعادلة','c(d)=a0+a1 cos(wd)+b1 sin(wd)+a2 cos(2wd)+b2 sin(2wd), w=2π/365.25'],
+    ...Object.entries(COEF).map(([k,v])=>[`معاملات ${k} (${v.type==='add'?'جمع':'ضرب'})`,v.c.join(' ; ')]),
+    ['تنبيه','نسخة تجريبية من مشروع بحثي (GCSAR). الهطل غير مصحح.'],['تاريخ الإنشاء',new Date().toISOString().slice(0,10)]];
+  const wb=XLSX.utils.book_new();
+  const ws1=XLSX.utils.json_to_sheet(data); ws1['!cols']=Object.keys(data[0]).map(()=>({wch:16}));
+  const ws2=XLSX.utils.aoa_to_sheet(info); ws2['!cols']=[{wch:28},{wch:70}];
+  wb.Workbook={Views:[{RTL:true}]};
+  XLSX.utils.book_append_sheet(wb,ws1,'البيانات'); XLSX.utils.book_append_sheet(wb,ws2,'معلومات');
+  XLSX.writeFile(wb,`NASA_corrected_${s.lat}_${s.lon}_${$('start').value}_${$('end').value}.xlsx`);
+};
+</script>
+</body>
+</html>
