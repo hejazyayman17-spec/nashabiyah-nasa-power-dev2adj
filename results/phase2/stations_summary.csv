@@ -1,0 +1,5 @@
+station,elev_station,elev_cell,dz_cell_minus_station,elev_corr_T,elev_corr_Tdew,days,qc_T_removed,qc_RH_removed,qc_T_outliers,period
+Homs,483,817.01,334.01,2.171,0.601,9878,2,11,115,1995-01..2022-08
+Latakia,7,56.56,49.56,0.322,0.089,10132,0,0,7,1995-01..2022-09
+Quneitra,941,391.94,-549.06,-3.569,-0.988,10058,0,10,37,1995-01..2022-07
+Tartous,5,0.18,-4.82,-0.031,-0.009,10163,0,0,10,1995-01..2022-11
