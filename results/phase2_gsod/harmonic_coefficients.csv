@@ -39,6 +39,10 @@ Kilis (TR),tmax,add,-0.719,0.165,0.378,-0.252,-0.096
 Kilis (TR),tmin,add,2.695,0.363,-0.021,-0.07,-0.01
 Kilis (TR),tdew,add,-3.256,1.913,-0.071,0.802,0.198
 Kilis (TR),u2,mult,0.639,-0.058,0.065,-0.059,0.002
+Aleppo,tmax,add,-1.012,0.145,0.273,-0.277,-0.471
+Aleppo,tmin,add,0.591,-0.303,0.459,0.568,0.309
+Aleppo,tdew,add,0.446,0.735,-0.892,0.297,0.523
+Aleppo,u2,mult,0.773,-0.157,0.071,-0.062,-0.002
 REGION Badia,tmax,add,0.429,-0.288,-0.033,0.079,0.103
 REGION Badia,tmin,add,1.569,-0.348,0.753,0.112,0.504
 REGION Badia,tdew,add,2.15,0.161,-0.658,-0.306,0.041
@@ -47,7 +51,7 @@ REGION Jazira,tmax,add,-0.078,0.479,0.296,0.022,-0.252
 REGION Jazira,tmin,add,1.183,0.64,0.927,0.382,0.141
 REGION Jazira,tdew,add,1.807,-0.005,-1.401,-0.074,0.67
 REGION Jazira,u2,mult,0.522,0.039,0.073,-0.022,-0.017
-REGION North,tmax,add,0.043,0.631,0.348,-0.063,-0.172
-REGION North,tmin,add,0.979,0.079,0.285,0.512,0.36
-REGION North,tdew,add,-0.344,0.24,-0.836,0.344,0.258
-REGION North,u2,mult,0.67,-0.039,0.098,-0.024,0.004
+REGION North,tmax,add,-0.329,0.464,0.318,-0.137,-0.277
+REGION North,tmin,add,0.843,-0.055,0.345,0.533,0.342
+REGION North,tdew,add,-0.068,0.41,-0.855,0.324,0.349
+REGION North,u2,mult,0.712,-0.089,0.087,-0.035,0.004
