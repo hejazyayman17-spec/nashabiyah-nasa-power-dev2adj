@@ -1,0 +1,385 @@
+station,region,variable,month,error_total,elevation_part,residual
+Palmyra,Badia,tmax,1,-0.19,1.042,-1.231
+Palmyra,Badia,tmax,2,0.371,1.042,-0.67
+Palmyra,Badia,tmax,3,0.48,1.042,-0.561
+Palmyra,Badia,tmax,4,0.762,1.042,-0.28
+Palmyra,Badia,tmax,5,1.001,1.042,-0.041
+Palmyra,Badia,tmax,6,1.403,1.042,0.361
+Palmyra,Badia,tmax,7,1.583,1.042,0.541
+Palmyra,Badia,tmax,8,1.456,1.042,0.414
+Palmyra,Badia,tmax,9,1.123,1.042,0.081
+Palmyra,Badia,tmax,10,0.562,1.042,-0.48
+Palmyra,Badia,tmax,11,0.301,1.042,-0.741
+Palmyra,Badia,tmax,12,-0.388,1.042,-1.43
+Palmyra,Badia,tmin,1,1.708,1.042,0.667
+Palmyra,Badia,tmin,2,2.515,1.042,1.473
+Palmyra,Badia,tmin,3,2.795,1.042,1.753
+Palmyra,Badia,tmin,4,2.647,1.042,1.605
+Palmyra,Badia,tmin,5,2.304,1.042,1.263
+Palmyra,Badia,tmin,6,2.082,1.042,1.04
+Palmyra,Badia,tmin,7,1.768,1.042,0.726
+Palmyra,Badia,tmin,8,1.694,1.042,0.652
+Palmyra,Badia,tmin,9,1.501,1.042,0.459
+Palmyra,Badia,tmin,10,0.883,1.042,-0.159
+Palmyra,Badia,tmin,11,0.457,1.042,-0.585
+Palmyra,Badia,tmin,12,1.038,1.042,-0.003
+Palmyra,Badia,tdew,1,1.796,0.289,1.507
+Palmyra,Badia,tdew,2,1.193,0.289,0.905
+Palmyra,Badia,tdew,3,0.797,0.289,0.509
+Palmyra,Badia,tdew,4,0.863,0.289,0.575
+Palmyra,Badia,tdew,5,1.045,0.289,0.756
+Palmyra,Badia,tdew,6,1.192,0.289,0.903
+Palmyra,Badia,tdew,7,1.315,0.289,1.027
+Palmyra,Badia,tdew,8,1.992,0.289,1.703
+Palmyra,Badia,tdew,9,2.726,0.289,2.438
+Palmyra,Badia,tdew,10,2.539,0.289,2.251
+Palmyra,Badia,tdew,11,1.681,0.289,1.393
+Palmyra,Badia,tdew,12,1.607,0.289,1.318
+Palmyra,Badia,u2_ratio,1,0.344,,
+Palmyra,Badia,u2_ratio,2,0.404,,
+Palmyra,Badia,u2_ratio,3,0.477,,
+Palmyra,Badia,u2_ratio,4,0.529,,
+Palmyra,Badia,u2_ratio,5,0.507,,
+Palmyra,Badia,u2_ratio,6,0.46,,
+Palmyra,Badia,u2_ratio,7,0.468,,
+Palmyra,Badia,u2_ratio,8,0.495,,
+Palmyra,Badia,u2_ratio,9,0.483,,
+Palmyra,Badia,u2_ratio,10,0.362,,
+Palmyra,Badia,u2_ratio,11,0.301,,
+Palmyra,Badia,u2_ratio,12,0.309,,
+Deir ez-Zor,Badia,tmax,1,0.283,0.571,-0.288
+Deir ez-Zor,Badia,tmax,2,0.65,0.571,0.079
+Deir ez-Zor,Badia,tmax,3,0.394,0.571,-0.177
+Deir ez-Zor,Badia,tmax,4,0.039,0.571,-0.532
+Deir ez-Zor,Badia,tmax,5,0.357,0.571,-0.214
+Deir ez-Zor,Badia,tmax,6,0.61,0.571,0.04
+Deir ez-Zor,Badia,tmax,7,0.61,0.571,0.039
+Deir ez-Zor,Badia,tmax,8,0.384,0.571,-0.186
+Deir ez-Zor,Badia,tmax,9,0.219,0.571,-0.352
+Deir ez-Zor,Badia,tmax,10,0.177,0.571,-0.394
+Deir ez-Zor,Badia,tmax,11,0.568,0.571,-0.003
+Deir ez-Zor,Badia,tmax,12,0.483,0.571,-0.088
+Deir ez-Zor,Badia,tmin,1,1.34,0.571,0.769
+Deir ez-Zor,Badia,tmin,2,2.002,0.571,1.431
+Deir ez-Zor,Badia,tmin,3,1.632,0.571,1.061
+Deir ez-Zor,Badia,tmin,4,1.397,0.571,0.826
+Deir ez-Zor,Badia,tmin,5,1.418,0.571,0.847
+Deir ez-Zor,Badia,tmin,6,2.029,0.571,1.458
+Deir ez-Zor,Badia,tmin,7,2.315,0.571,1.744
+Deir ez-Zor,Badia,tmin,8,1.86,0.571,1.29
+Deir ez-Zor,Badia,tmin,9,0.579,0.571,0.008
+Deir ez-Zor,Badia,tmin,10,-0.668,0.571,-1.239
+Deir ez-Zor,Badia,tmin,11,-0.519,0.571,-1.09
+Deir ez-Zor,Badia,tmin,12,0.533,0.571,-0.038
+Deir ez-Zor,Badia,tdew,1,2.623,0.158,2.465
+Deir ez-Zor,Badia,tdew,2,2.422,0.158,2.264
+Deir ez-Zor,Badia,tdew,3,1.776,0.158,1.618
+Deir ez-Zor,Badia,tdew,4,1.819,0.158,1.661
+Deir ez-Zor,Badia,tdew,5,1.44,0.158,1.282
+Deir ez-Zor,Badia,tdew,6,0.933,0.158,0.775
+Deir ez-Zor,Badia,tdew,7,1.175,0.158,1.017
+Deir ez-Zor,Badia,tdew,8,1.974,0.158,1.816
+Deir ez-Zor,Badia,tdew,9,3.126,0.158,2.968
+Deir ez-Zor,Badia,tdew,10,3.49,0.158,3.332
+Deir ez-Zor,Badia,tdew,11,2.542,0.158,2.384
+Deir ez-Zor,Badia,tdew,12,2.458,0.158,2.3
+Deir ez-Zor,Badia,u2_ratio,1,0.482,,
+Deir ez-Zor,Badia,u2_ratio,2,0.576,,
+Deir ez-Zor,Badia,u2_ratio,3,0.651,,
+Deir ez-Zor,Badia,u2_ratio,4,0.625,,
+Deir ez-Zor,Badia,u2_ratio,5,0.649,,
+Deir ez-Zor,Badia,u2_ratio,6,0.621,,
+Deir ez-Zor,Badia,u2_ratio,7,0.585,,
+Deir ez-Zor,Badia,u2_ratio,8,0.517,,
+Deir ez-Zor,Badia,u2_ratio,9,0.542,,
+Deir ez-Zor,Badia,u2_ratio,10,0.498,,
+Deir ez-Zor,Badia,u2_ratio,11,0.465,,
+Deir ez-Zor,Badia,u2_ratio,12,0.454,,
+Abu Kamal,Badia,tmax,1,-0.238,0.579,-0.817
+Abu Kamal,Badia,tmax,2,0.225,0.579,-0.354
+Abu Kamal,Badia,tmax,3,-0.068,0.579,-0.647
+Abu Kamal,Badia,tmax,4,-0.319,0.579,-0.898
+Abu Kamal,Badia,tmax,5,0.117,0.579,-0.462
+Abu Kamal,Badia,tmax,6,0.403,0.579,-0.176
+Abu Kamal,Badia,tmax,7,0.504,0.579,-0.075
+Abu Kamal,Badia,tmax,8,0.256,0.579,-0.323
+Abu Kamal,Badia,tmax,9,0.024,0.579,-0.555
+Abu Kamal,Badia,tmax,10,-0.179,0.579,-0.758
+Abu Kamal,Badia,tmax,11,0.029,0.579,-0.55
+Abu Kamal,Badia,tmax,12,-0.07,0.579,-0.649
+Abu Kamal,Badia,tmin,1,2.014,0.579,1.435
+Abu Kamal,Badia,tmin,2,2.508,0.579,1.93
+Abu Kamal,Badia,tmin,3,2.426,0.579,1.847
+Abu Kamal,Badia,tmin,4,1.815,0.579,1.236
+Abu Kamal,Badia,tmin,5,1.588,0.579,1.01
+Abu Kamal,Badia,tmin,6,1.526,0.579,0.947
+Abu Kamal,Badia,tmin,7,1.57,0.579,0.991
+Abu Kamal,Badia,tmin,8,1.574,0.579,0.995
+Abu Kamal,Badia,tmin,9,1.019,0.579,0.44
+Abu Kamal,Badia,tmin,10,0.561,0.579,-0.018
+Abu Kamal,Badia,tmin,11,0.549,0.579,-0.03
+Abu Kamal,Badia,tmin,12,1.351,0.579,0.772
+Abu Kamal,Badia,tdew,1,2.715,0.16,2.555
+Abu Kamal,Badia,tdew,2,2.068,0.16,1.908
+Abu Kamal,Badia,tdew,3,2.307,0.16,2.147
+Abu Kamal,Badia,tdew,4,2.642,0.16,2.482
+Abu Kamal,Badia,tdew,5,2.776,0.16,2.616
+Abu Kamal,Badia,tdew,6,2.732,0.16,2.572
+Abu Kamal,Badia,tdew,7,2.126,0.16,1.966
+Abu Kamal,Badia,tdew,8,2.357,0.16,2.197
+Abu Kamal,Badia,tdew,9,3.789,0.16,3.629
+Abu Kamal,Badia,tdew,10,3.838,0.16,3.678
+Abu Kamal,Badia,tdew,11,2.891,0.16,2.731
+Abu Kamal,Badia,tdew,12,2.437,0.16,2.277
+Abu Kamal,Badia,u2_ratio,1,0.309,,
+Abu Kamal,Badia,u2_ratio,2,0.369,,
+Abu Kamal,Badia,u2_ratio,3,0.412,,
+Abu Kamal,Badia,u2_ratio,4,0.406,,
+Abu Kamal,Badia,u2_ratio,5,0.374,,
+Abu Kamal,Badia,u2_ratio,6,0.38,,
+Abu Kamal,Badia,u2_ratio,7,0.361,,
+Abu Kamal,Badia,u2_ratio,8,0.302,,
+Abu Kamal,Badia,u2_ratio,9,0.275,,
+Abu Kamal,Badia,u2_ratio,10,0.256,,
+Abu Kamal,Badia,u2_ratio,11,0.287,,
+Abu Kamal,Badia,u2_ratio,12,0.267,,
+Rutbah (IQ),Badia,tmax,1,0.97,0.659,0.311
+Rutbah (IQ),Badia,tmax,2,0.596,0.659,-0.063
+Rutbah (IQ),Badia,tmax,3,0.815,0.659,0.156
+Rutbah (IQ),Badia,tmax,4,0.553,0.659,-0.106
+Rutbah (IQ),Badia,tmax,5,0.361,0.659,-0.298
+Rutbah (IQ),Badia,tmax,6,0.4,0.659,-0.26
+Rutbah (IQ),Badia,tmax,7,0.683,0.659,0.024
+Rutbah (IQ),Badia,tmax,8,0.648,0.659,-0.012
+Rutbah (IQ),Badia,tmax,9,0.453,0.659,-0.206
+Rutbah (IQ),Badia,tmax,10,0.606,0.659,-0.053
+Rutbah (IQ),Badia,tmax,11,0.511,0.659,-0.149
+Rutbah (IQ),Badia,tmax,12,0.667,0.659,0.008
+Rutbah (IQ),Badia,tmin,1,1.815,0.659,1.156
+Rutbah (IQ),Badia,tmin,2,2.469,0.659,1.81
+Rutbah (IQ),Badia,tmin,3,2.693,0.659,2.034
+Rutbah (IQ),Badia,tmin,4,2.57,0.659,1.911
+Rutbah (IQ),Badia,tmin,5,2.229,0.659,1.57
+Rutbah (IQ),Badia,tmin,6,2.498,0.659,1.839
+Rutbah (IQ),Badia,tmin,7,2.503,0.659,1.844
+Rutbah (IQ),Badia,tmin,8,2.286,0.659,1.627
+Rutbah (IQ),Badia,tmin,9,1.773,0.659,1.114
+Rutbah (IQ),Badia,tmin,10,1.187,0.659,0.528
+Rutbah (IQ),Badia,tmin,11,1.033,0.659,0.374
+Rutbah (IQ),Badia,tmin,12,1.417,0.659,0.758
+Rutbah (IQ),Badia,tdew,1,1.691,0.183,1.509
+Rutbah (IQ),Badia,tdew,2,1.931,0.183,1.749
+Rutbah (IQ),Badia,tdew,3,1.464,0.183,1.281
+Rutbah (IQ),Badia,tdew,4,1.824,0.183,1.642
+Rutbah (IQ),Badia,tdew,5,1.622,0.183,1.44
+Rutbah (IQ),Badia,tdew,6,2.35,0.183,2.168
+Rutbah (IQ),Badia,tdew,7,2.57,0.183,2.388
+Rutbah (IQ),Badia,tdew,8,3.412,0.183,3.23
+Rutbah (IQ),Badia,tdew,9,4.228,0.183,4.045
+Rutbah (IQ),Badia,tdew,10,2.964,0.183,2.782
+Rutbah (IQ),Badia,tdew,11,2.032,0.183,1.85
+Rutbah (IQ),Badia,tdew,12,1.81,0.183,1.627
+Rutbah (IQ),Badia,u2_ratio,1,0.586,,
+Rutbah (IQ),Badia,u2_ratio,2,0.643,,
+Rutbah (IQ),Badia,u2_ratio,3,0.704,,
+Rutbah (IQ),Badia,u2_ratio,4,0.67,,
+Rutbah (IQ),Badia,u2_ratio,5,0.657,,
+Rutbah (IQ),Badia,u2_ratio,6,0.583,,
+Rutbah (IQ),Badia,u2_ratio,7,0.62,,
+Rutbah (IQ),Badia,u2_ratio,8,0.639,,
+Rutbah (IQ),Badia,u2_ratio,9,0.607,,
+Rutbah (IQ),Badia,u2_ratio,10,0.612,,
+Rutbah (IQ),Badia,u2_ratio,11,0.554,,
+Rutbah (IQ),Badia,u2_ratio,12,0.556,,
+Raqqa,Jazira,tmax,1,0.117,0.424,-0.307
+Raqqa,Jazira,tmax,2,0.644,0.424,0.22
+Raqqa,Jazira,tmax,3,0.83,0.424,0.406
+Raqqa,Jazira,tmax,4,0.754,0.424,0.33
+Raqqa,Jazira,tmax,5,0.6,0.424,0.176
+Raqqa,Jazira,tmax,6,0.137,0.424,-0.288
+Raqqa,Jazira,tmax,7,-0.873,0.424,-1.297
+Raqqa,Jazira,tmax,8,-1.107,0.424,-1.531
+Raqqa,Jazira,tmax,9,-0.818,0.424,-1.242
+Raqqa,Jazira,tmax,10,-0.048,0.424,-0.472
+Raqqa,Jazira,tmax,11,0.336,0.424,-0.088
+Raqqa,Jazira,tmax,12,0.03,0.424,-0.394
+Raqqa,Jazira,tmin,1,1.524,0.424,1.1
+Raqqa,Jazira,tmin,2,1.691,0.424,1.267
+Raqqa,Jazira,tmin,3,1.337,0.424,0.913
+Raqqa,Jazira,tmin,4,1.191,0.424,0.767
+Raqqa,Jazira,tmin,5,0.721,0.424,0.296
+Raqqa,Jazira,tmin,6,0.708,0.424,0.283
+Raqqa,Jazira,tmin,7,0.441,0.424,0.017
+Raqqa,Jazira,tmin,8,0.058,0.424,-0.366
+Raqqa,Jazira,tmin,9,-0.806,0.424,-1.23
+Raqqa,Jazira,tmin,10,-1.818,0.424,-2.242
+Raqqa,Jazira,tmin,11,-1.216,0.424,-1.641
+Raqqa,Jazira,tmin,12,0.535,0.424,0.111
+Raqqa,Jazira,tdew,1,1.933,0.117,1.816
+Raqqa,Jazira,tdew,2,1.311,0.117,1.194
+Raqqa,Jazira,tdew,3,0.214,0.117,0.097
+Raqqa,Jazira,tdew,4,0.154,0.117,0.037
+Raqqa,Jazira,tdew,5,0.028,0.117,-0.09
+Raqqa,Jazira,tdew,6,0.978,0.117,0.86
+Raqqa,Jazira,tdew,7,1.736,0.117,1.619
+Raqqa,Jazira,tdew,8,2.435,0.117,2.318
+Raqqa,Jazira,tdew,9,3.658,0.117,3.54
+Raqqa,Jazira,tdew,10,3.356,0.117,3.239
+Raqqa,Jazira,tdew,11,1.726,0.117,1.609
+Raqqa,Jazira,tdew,12,1.774,0.117,1.657
+Raqqa,Jazira,u2_ratio,1,0.21,,
+Raqqa,Jazira,u2_ratio,2,0.269,,
+Raqqa,Jazira,u2_ratio,3,0.322,,
+Raqqa,Jazira,u2_ratio,4,0.296,,
+Raqqa,Jazira,u2_ratio,5,0.268,,
+Raqqa,Jazira,u2_ratio,6,0.263,,
+Raqqa,Jazira,u2_ratio,7,0.28,,
+Raqqa,Jazira,u2_ratio,8,0.25,,
+Raqqa,Jazira,u2_ratio,9,0.219,,
+Raqqa,Jazira,u2_ratio,10,0.171,,
+Raqqa,Jazira,u2_ratio,11,0.17,,
+Raqqa,Jazira,u2_ratio,12,0.172,,
+Hasakah,Jazira,tmax,1,-0.233,0.427,-0.661
+Hasakah,Jazira,tmax,2,-0.011,0.427,-0.438
+Hasakah,Jazira,tmax,3,-0.019,0.427,-0.446
+Hasakah,Jazira,tmax,4,-0.132,0.427,-0.559
+Hasakah,Jazira,tmax,5,0.18,0.427,-0.247
+Hasakah,Jazira,tmax,6,0.222,0.427,-0.205
+Hasakah,Jazira,tmax,7,-0.255,0.427,-0.682
+Hasakah,Jazira,tmax,8,-0.114,0.427,-0.541
+Hasakah,Jazira,tmax,9,-0.062,0.427,-0.489
+Hasakah,Jazira,tmax,10,0.067,0.427,-0.36
+Hasakah,Jazira,tmax,11,0.247,0.427,-0.18
+Hasakah,Jazira,tmax,12,-0.111,0.427,-0.538
+Hasakah,Jazira,tmin,1,1.249,0.427,0.821
+Hasakah,Jazira,tmin,2,1.564,0.427,1.137
+Hasakah,Jazira,tmin,3,1.068,0.427,0.641
+Hasakah,Jazira,tmin,4,0.787,0.427,0.359
+Hasakah,Jazira,tmin,5,0.227,0.427,-0.2
+Hasakah,Jazira,tmin,6,-0.148,0.427,-0.575
+Hasakah,Jazira,tmin,7,-0.715,0.427,-1.142
+Hasakah,Jazira,tmin,8,-1.112,0.427,-1.539
+Hasakah,Jazira,tmin,9,-1.479,0.427,-1.907
+Hasakah,Jazira,tmin,10,-2.108,0.427,-2.535
+Hasakah,Jazira,tmin,11,-1.493,0.427,-1.92
+Hasakah,Jazira,tmin,12,-0.016,0.427,-0.443
+Hasakah,Jazira,tdew,1,2.953,0.118,2.834
+Hasakah,Jazira,tdew,2,2.592,0.118,2.474
+Hasakah,Jazira,tdew,3,1.972,0.118,1.853
+Hasakah,Jazira,tdew,4,2.683,0.118,2.565
+Hasakah,Jazira,tdew,5,2.458,0.118,2.34
+Hasakah,Jazira,tdew,6,3.692,0.118,3.574
+Hasakah,Jazira,tdew,7,5.541,0.118,5.423
+Hasakah,Jazira,tdew,8,5.765,0.118,5.647
+Hasakah,Jazira,tdew,9,6.479,0.118,6.361
+Hasakah,Jazira,tdew,10,5.187,0.118,5.069
+Hasakah,Jazira,tdew,11,3.358,0.118,3.24
+Hasakah,Jazira,tdew,12,2.752,0.118,2.633
+Hasakah,Jazira,u2_ratio,1,0.524,,
+Hasakah,Jazira,u2_ratio,2,0.674,,
+Hasakah,Jazira,u2_ratio,3,0.844,,
+Hasakah,Jazira,u2_ratio,4,0.813,,
+Hasakah,Jazira,u2_ratio,5,0.845,,
+Hasakah,Jazira,u2_ratio,6,0.722,,
+Hasakah,Jazira,u2_ratio,7,0.573,,
+Hasakah,Jazira,u2_ratio,8,0.456,,
+Hasakah,Jazira,u2_ratio,9,0.446,,
+Hasakah,Jazira,u2_ratio,10,0.406,,
+Hasakah,Jazira,u2_ratio,11,0.441,,
+Hasakah,Jazira,u2_ratio,12,0.441,,
+Qamishli,Jazira,tmax,1,0.172,0.299,-0.126
+Qamishli,Jazira,tmax,2,-0.043,0.299,-0.341
+Qamishli,Jazira,tmax,3,-0.65,0.299,-0.948
+Qamishli,Jazira,tmax,4,-1.267,0.299,-1.566
+Qamishli,Jazira,tmax,5,-0.771,0.299,-1.07
+Qamishli,Jazira,tmax,6,-0.665,0.299,-0.964
+Qamishli,Jazira,tmax,7,-1.028,0.299,-1.326
+Qamishli,Jazira,tmax,8,-1.039,0.299,-1.338
+Qamishli,Jazira,tmax,9,-0.798,0.299,-1.097
+Qamishli,Jazira,tmax,10,-0.411,0.299,-0.709
+Qamishli,Jazira,tmax,11,0.122,0.299,-0.177
+Qamishli,Jazira,tmax,12,0.317,0.299,0.018
+Qamishli,Jazira,tmin,1,2.682,0.299,2.383
+Qamishli,Jazira,tmin,2,2.726,0.299,2.428
+Qamishli,Jazira,tmin,3,2.177,0.299,1.879
+Qamishli,Jazira,tmin,4,1.114,0.299,0.816
+Qamishli,Jazira,tmin,5,0.658,0.299,0.359
+Qamishli,Jazira,tmin,6,0.658,0.299,0.359
+Qamishli,Jazira,tmin,7,0.045,0.299,-0.253
+Qamishli,Jazira,tmin,8,-0.452,0.299,-0.751
+Qamishli,Jazira,tmin,9,-0.152,0.299,-0.451
+Qamishli,Jazira,tmin,10,0.774,0.299,0.476
+Qamishli,Jazira,tmin,11,1.588,0.299,1.289
+Qamishli,Jazira,tmin,12,2.376,0.299,2.077
+Qamishli,Jazira,tdew,1,1.977,0.083,1.894
+Qamishli,Jazira,tdew,2,1.46,0.083,1.377
+Qamishli,Jazira,tdew,3,1.216,0.083,1.133
+Qamishli,Jazira,tdew,4,1.531,0.083,1.448
+Qamishli,Jazira,tdew,5,0.118,0.083,0.035
+Qamishli,Jazira,tdew,6,0.372,0.083,0.289
+Qamishli,Jazira,tdew,7,2.108,0.083,2.026
+Qamishli,Jazira,tdew,8,2.428,0.083,2.345
+Qamishli,Jazira,tdew,9,2.671,0.083,2.588
+Qamishli,Jazira,tdew,10,1.829,0.083,1.747
+Qamishli,Jazira,tdew,11,1.537,0.083,1.455
+Qamishli,Jazira,tdew,12,1.955,0.083,1.873
+Qamishli,Jazira,u2_ratio,1,1.889,,
+Qamishli,Jazira,u2_ratio,2,2.297,,
+Qamishli,Jazira,u2_ratio,3,2.915,,
+Qamishli,Jazira,u2_ratio,4,3.088,,
+Qamishli,Jazira,u2_ratio,5,3.045,,
+Qamishli,Jazira,u2_ratio,6,2.444,,
+Qamishli,Jazira,u2_ratio,7,1.898,,
+Qamishli,Jazira,u2_ratio,8,1.602,,
+Qamishli,Jazira,u2_ratio,9,1.603,,
+Qamishli,Jazira,u2_ratio,10,1.688,,
+Qamishli,Jazira,u2_ratio,11,1.74,,
+Qamishli,Jazira,u2_ratio,12,1.791,,
+Sanliurfa (TR),Jazira,tmax,1,0.846,-0.074,0.919
+Sanliurfa (TR),Jazira,tmax,2,0.782,-0.074,0.855
+Sanliurfa (TR),Jazira,tmax,3,0.875,-0.074,0.948
+Sanliurfa (TR),Jazira,tmax,4,0.907,-0.074,0.981
+Sanliurfa (TR),Jazira,tmax,5,0.84,-0.074,0.913
+Sanliurfa (TR),Jazira,tmax,6,0.117,-0.074,0.191
+Sanliurfa (TR),Jazira,tmax,7,-0.824,-0.074,-0.75
+Sanliurfa (TR),Jazira,tmax,8,-1.016,-0.074,-0.942
+Sanliurfa (TR),Jazira,tmax,9,-0.409,-0.074,-0.336
+Sanliurfa (TR),Jazira,tmax,10,0.222,-0.074,0.296
+Sanliurfa (TR),Jazira,tmax,11,0.626,-0.074,0.7
+Sanliurfa (TR),Jazira,tmax,12,0.897,-0.074,0.971
+Sanliurfa (TR),Jazira,tmin,1,3.292,-0.074,3.366
+Sanliurfa (TR),Jazira,tmin,2,3.037,-0.074,3.111
+Sanliurfa (TR),Jazira,tmin,3,2.88,-0.074,2.953
+Sanliurfa (TR),Jazira,tmin,4,2.715,-0.074,2.788
+Sanliurfa (TR),Jazira,tmin,5,2.682,-0.074,2.755
+Sanliurfa (TR),Jazira,tmin,6,2.816,-0.074,2.889
+Sanliurfa (TR),Jazira,tmin,7,2.203,-0.074,2.276
+Sanliurfa (TR),Jazira,tmin,8,1.637,-0.074,1.71
+Sanliurfa (TR),Jazira,tmin,9,1.476,-0.074,1.55
+Sanliurfa (TR),Jazira,tmin,10,1.592,-0.074,1.666
+Sanliurfa (TR),Jazira,tmin,11,2.515,-0.074,2.589
+Sanliurfa (TR),Jazira,tmin,12,3.303,-0.074,3.377
+Sanliurfa (TR),Jazira,tdew,1,1.374,-0.02,1.395
+Sanliurfa (TR),Jazira,tdew,2,0.542,-0.02,0.563
+Sanliurfa (TR),Jazira,tdew,3,-0.394,-0.02,-0.374
+Sanliurfa (TR),Jazira,tdew,4,-0.904,-0.02,-0.884
+Sanliurfa (TR),Jazira,tdew,5,-1.342,-0.02,-1.322
+Sanliurfa (TR),Jazira,tdew,6,0.353,-0.02,0.373
+Sanliurfa (TR),Jazira,tdew,7,2.236,-0.02,2.256
+Sanliurfa (TR),Jazira,tdew,8,3.616,-0.02,3.636
+Sanliurfa (TR),Jazira,tdew,9,3.898,-0.02,3.919
+Sanliurfa (TR),Jazira,tdew,10,2.486,-0.02,2.506
+Sanliurfa (TR),Jazira,tdew,11,1.752,-0.02,1.772
+Sanliurfa (TR),Jazira,tdew,12,1.734,-0.02,1.754
+Sanliurfa (TR),Jazira,u2_ratio,1,0.39,,
+Sanliurfa (TR),Jazira,u2_ratio,2,0.439,,
+Sanliurfa (TR),Jazira,u2_ratio,3,0.527,,
+Sanliurfa (TR),Jazira,u2_ratio,4,0.578,,
+Sanliurfa (TR),Jazira,u2_ratio,5,0.572,,
+Sanliurfa (TR),Jazira,u2_ratio,6,0.514,,
+Sanliurfa (TR),Jazira,u2_ratio,7,0.442,,
+Sanliurfa (TR),Jazira,u2_ratio,8,0.419,,
+Sanliurfa (TR),Jazira,u2_ratio,9,0.449,,
+Sanliurfa (TR),Jazira,u2_ratio,10,0.415,,
+Sanliurfa (TR),Jazira,u2_ratio,11,0.383,,
+Sanliurfa (TR),Jazira,u2_ratio,12,0.356,,
