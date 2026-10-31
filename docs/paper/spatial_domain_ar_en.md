@@ -44,6 +44,22 @@
 - يصح الافتراض للمتغيرات الأرصادية؛ أما الإشعاع فمجاله مختلف (ح4)، ومعامله الساحلي مأخوذ من اللاذقية وحدها.
 - اختبار الافتراض مستقبلًا: محطة واحدة في خلية جبلية ساحلية، أو مقارنة ناسا للخليتين الساحلية والجبلية مع محطة على السفح.
 
+
+## 3. حدود الاستخدام (تُذكر صراحة في الورقة)
+
+معادلات التصحيح خاصية الخلية وطبيعة الموقع معًا؛ لا تُنقل إلا حيث تحقق الشرطان. الحالات المثبتة حتى الآن:
+
+| الحالة | الحكم | الدليل |
+|---|---|---|
+| موقعان في الخلية نفسها وطبيعة متشابهة | تنتقل المعادلة | تيزين ↔ حماة: انحياز ET₀ ≤ 1.5% |
+| الساحل: اللاذقية ↔ طرطوس (50 كم) | معادلة ساحلية واحدة | ≤ 1.8% |
+| موقع في الخلية نفسها بطبيعة مختلفة | لا تنتقل دون معامل محلي | الصغرى: تيزين أبرد من حماة 1.5°م؛ الغوطة أبرد من المطار ليلًا |
+| خلية مجاورة بتضاريس مختلفة | لا تنتقل | الجبال الساحلية شرق 35.9375° ق؛ الغاب ومصياف في الخلية الغربية الجبلية لا في خلية حماة |
+| وادٍ منخفض عن خليته (الغاب، نحو 300 م) | غير مختبر | لا محطة؛ يُتوقع تجمّع هواء بارد ليلًا كالغوطة |
+| تصحيح الارتفاع | يُطبَّق فقط عند فرق كبير وتضاريس شبيهة | نجح: النشابية، القنيطرة؛ فشل: حمص وحماة (الممر الوسطي)؛ لا يفيد تحت نحو 200 م |
+| معامل الرياح | لا يُقدَّر إلا بالقياس | يختلف 1.7 مرة داخل خلية واحدة؛ الأطلس العالمي للرياح لا يفسره |
+| مواقع مروية أو حضرية | معامل تعديل محلي | الحسكة (الخابور) أرطب حتى 6.5°م؛ كلس وشانلي أورفا |
+
 ---
 
 <div dir="ltr">
@@ -57,6 +73,8 @@
 **One coastal correction region.** A single day-of-year equation fitted to both stations reduced the temperature–humidity component of the ET₀ bias from −11.0% to +0.3% (Latakia) and from −13.4% to −1.8% (Tartous), with the worst month within ±5.2%. The only persistent difference between the stations was in Tmin (±0.55 °C).
 
 **Assumption (domain of application).** The pooled coastal equation is applied only to locations inside the two coastal meteorological cells, i.e. west of 35.9375°E (coastal plain), and not to the mountain cells to the east. The justification is that the NASA error is a property of the cell, not of the point, and that both reference stations lie in the coastal cells. This assumption was not tested inside the mountain cells, because no ground station is available there. The coastal strip north of 35.75°N and south of 34.75°N falls in other cells without a reference station and is outside the validated domain. Locations within ~2 km of the boundary (e.g. near Jableh, ~35.92°E) should be treated with caution. Radiation follows a different grid, and its coastal factor is based on Latakia only.
+
+**Limits of use.** Correction equations are a property of both the NASA cell and the site type, and transfer only where both match. Established so far: (i) same cell, similar site → transferable (Tizin ↔ Hama, ET₀ bias ≤ 1.5%); (ii) the coastal plain behaves as one region (Latakia ↔ Tartous, ≤ 1.8%); (iii) same cell, different site type → a local factor is required (Tizin 1.5 °C colder at night than Hama; Ghouta colder than the airport); (iv) neighbouring cells with different terrain are not interchangeable: the coastal mountains east of 35.9375°E, and the Ghab valley and Masyaf, which belong to the western mountain cell, not to the Hama cell; (v) valleys lying well below their cell's mean elevation (the Ghab, ~300 m lower) remain untested, and nocturnal cold-air pooling similar to the Ghouta is expected; (vi) the elevation correction applies only to large elevation differences over similar terrain (successful at Al-Nashabiyah and Quneitra, failed in the Homs–Hama corridor, no benefit below ~200 m); (vii) the wind factor can only be obtained by measurement (it differs 1.7-fold within one cell and is not reproduced by the Global Wind Atlas); (viii) irrigated or urban sites need a local adjustment (Hasakah/Khabur up to 6.5 °C more humid; Kilis, Sanliurfa).
 
 Source: NASA POWER, Data Sources — https://power.larc.nasa.gov/docs/methodology/data/sources/
 
