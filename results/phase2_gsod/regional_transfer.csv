@@ -1,24 +1,28 @@
 region,station,case,n,bias%,rmse,worst_month%,own_station_eq_bias%,nasa_raw_bias%
-Badia,Palmyra,T/RH only: regional equation (NASA wind both sides),8145,-5.0,0.574,-6.327,-0.573,-2.72
-Badia,Palmyra,"regional T/RH, NASA wind",7978,26.679,1.618,60.623,-0.362,28.663
-Badia,Palmyra,regional T/RH + regional wind,7978,6.359,0.888,24.572,-0.362,28.663
-Badia,Palmyra,regional T/RH + own measured wind,7978,-3.42,0.313,-4.692,-0.362,28.663
-Badia,Deir ez-Zor,T/RH only: regional equation (NASA wind both sides),7913,-1.718,0.486,-2.9,-1.116,-0.465
-Badia,Deir ez-Zor,"regional T/RH, NASA wind",7904,25.158,1.979,40.786,0.819,26.753
-Badia,Deir ez-Zor,regional T/RH + regional wind,7904,0.301,1.322,7.155,0.819,26.753
-Badia,Deir ez-Zor,regional T/RH + own measured wind,7904,-1.576,0.333,-3.045,0.819,26.753
-Badia,Abu Kamal,T/RH only: regional equation (NASA wind both sides),7152,0.683,0.427,5.526,-0.95,1.172
-Badia,Abu Kamal,"regional T/RH, NASA wind",7136,50.711,2.523,78.419,1.583,51.551
-Badia,Abu Kamal,regional T/RH + regional wind,7136,23.931,1.375,35.626,1.583,51.551
-Badia,Abu Kamal,regional T/RH + own measured wind,7136,-0.537,0.207,-1.948,1.583,51.551
-Badia,Rutbah (IQ),T/RH only: regional equation (NASA wind both sides),3878,-2.066,0.428,-8.663,-0.688,-1.245
-Badia,Rutbah (IQ),"regional T/RH, NASA wind",3298,18.461,1.53,26.586,-3.131,15.997
-Badia,Rutbah (IQ),regional T/RH + regional wind,3298,-3.945,1.031,-9.646,-3.131,15.997
-Badia,Rutbah (IQ),regional T/RH + own measured wind,3298,-2.414,0.311,-9.33,-3.131,15.997
-Badia,Prince Hasan (JO),T/RH only: regional equation (NASA wind both sides),11363,2.324,0.567,4.56,-0.688,2.896
-Badia,Prince Hasan (JO),"regional T/RH, NASA wind",11357,18.058,1.609,27.929,3.106,18.701
-Badia,Prince Hasan (JO),regional T/RH + regional wind,11357,-9.003,1.215,-15.85,3.106,18.701
-Badia,Prince Hasan (JO),regional T/RH + own measured wind,11357,2.207,0.472,4.07,3.106,18.701
+Badia,Palmyra,T/RH only: regional equation (NASA wind both sides),8145,-7.031,0.687,-8.119,-0.573,-2.72
+Badia,Palmyra,"regional T/RH, NASA wind",7978,23.96,1.509,59.54,-0.362,28.663
+Badia,Palmyra,regional T/RH + regional wind,7978,4.561,0.873,26.562,-0.362,28.663
+Badia,Palmyra,regional T/RH + own measured wind,7978,-4.537,0.369,-5.833,-0.362,28.663
+Badia,Deir ez-Zor,T/RH only: regional equation (NASA wind both sides),7913,-3.796,0.581,-5.075,-1.116,-0.465
+Badia,Deir ez-Zor,"regional T/RH, NASA wind",7904,22.512,1.876,38.394,0.819,26.753
+Badia,Deir ez-Zor,regional T/RH + regional wind,7904,-1.134,1.337,8.881,0.819,26.753
+Badia,Deir ez-Zor,regional T/RH + own measured wind,7904,-2.947,0.392,-3.866,0.819,26.753
+Badia,Abu Kamal,T/RH only: regional equation (NASA wind both sides),7152,-1.021,0.449,4.208,-0.95,1.172
+Badia,Abu Kamal,"regional T/RH, NASA wind",7136,48.161,2.416,76.355,1.583,51.551
+Badia,Abu Kamal,regional T/RH + regional wind,7136,22.099,1.304,37.524,1.583,51.551
+Badia,Abu Kamal,regional T/RH + own measured wind,7136,-1.014,0.213,-2.87,1.583,51.551
+Badia,Rutbah (IQ),T/RH only: regional equation (NASA wind both sides),3878,-3.388,0.465,-9.371,-0.688,-1.245
+Badia,Rutbah (IQ),"regional T/RH, NASA wind",3298,16.821,1.466,24.804,-3.131,15.997
+Badia,Rutbah (IQ),regional T/RH + regional wind,3298,-4.606,1.043,-9.277,-3.131,15.997
+Badia,Rutbah (IQ),regional T/RH + own measured wind,3298,-3.308,0.341,-9.833,-3.131,15.997
+Badia,H4 Ruwaished (JO),T/RH only: regional equation (NASA wind both sides),8772,6.554,0.613,7.679,-0.687,7.377
+Badia,H4 Ruwaished (JO),"regional T/RH, NASA wind",8749,31.312,1.921,41.697,2.495,32.249
+Badia,H4 Ruwaished (JO),regional T/RH + regional wind,8749,6.895,1.092,11.475,2.495,32.249
+Badia,H4 Ruwaished (JO),regional T/RH + own measured wind,8749,2.417,0.425,4.848,2.495,32.249
+Badia,Prince Hasan (JO),T/RH only: regional equation (NASA wind both sides),11363,-0.121,0.55,-3.611,-0.688,2.896
+Badia,Prince Hasan (JO),"regional T/RH, NASA wind",11357,15.237,1.509,26.731,3.106,18.701
+Badia,Prince Hasan (JO),regional T/RH + regional wind,11357,-8.799,1.225,-11.336,3.106,18.701
+Badia,Prince Hasan (JO),regional T/RH + own measured wind,11357,0.249,0.448,-2.26,3.106,18.701
 Jazira,Raqqa,T/RH only: regional equation (NASA wind both sides),7248,-1.659,0.479,-4.801,-1.106,2.071
 Jazira,Raqqa,"regional T/RH, NASA wind",7219,51.467,2.349,99.349,1.534,57.301
 Jazira,Raqqa,regional T/RH + regional wind,7219,31.975,1.485,67.069,1.534,57.301
