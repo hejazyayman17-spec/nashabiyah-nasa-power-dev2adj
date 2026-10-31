@@ -34,6 +34,8 @@ ST = {  # id: name, Arabic, region, lat, lon, elev, NASA file
     '40016099999': ('Hasakah', 'الحسكة', 'Jazira', 36.500, 40.750, 308, '036d50N_040d75E'),
     '40001099999': ('Qamishli', 'القامشلي', 'Jazira', 37.021, 41.191, 451, '037d02N_041d19E'),
     '17270099999': ('Sanliurfa (TR)', 'شانلي أورفا (تركيا)', 'Jazira', 37.133, 38.767, 549, '037d13N_038d77E'),
+    '17260099999': ('Gaziantep (TR)', 'غازي عنتاب (تركيا)', 'North', 36.947, 37.479, 706, '036d95N_037d48E'),
+    '17262099999': ('Kilis (TR)', 'كلس (تركيا)', 'North', 36.717, 37.117, 638, '036d72N_037d12E'),
 }
 PAIRS = [('tmax', 'T2M_MAX'), ('tmin', 'T2M_MIN'), ('tdew', 'T2MDEW')]
 
@@ -151,7 +153,7 @@ for sid, d in data.items():
 
 # ---- regional transfer: leave-one-station-out inside each region
 transfer = []
-for reg in ('Badia', 'Jazira'):
+for reg in ('Badia', 'Jazira', 'North'):
     ids = [s for s in ST if ST[s][2] == reg]
     for sid in ids:
         others = [data[o] for o in ids if o != sid]
