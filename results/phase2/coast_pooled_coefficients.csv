@@ -1,0 +1,4 @@
+region,variable,type,a0,a1,b1,a2,b2
+coast (Latakia+Tartous),tmax,add,2.1091,-1.2725,0.0151,-0.3951,0.0442
+coast (Latakia+Tartous),tmin,add,-3.2744,-1.7334,0.2658,0.1636,0.6517
+coast (Latakia+Tartous),tdew,add,-2.2723,-1.2239,-0.1214,-0.1902,0.3007
