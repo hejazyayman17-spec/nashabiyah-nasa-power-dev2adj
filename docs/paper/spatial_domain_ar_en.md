@@ -10,14 +10,14 @@
 
 **ح2 — قيمة واحدة لكل خلية، بلا استيفاء.** أي نقطة داخل الخلية تُعطى القيمة نفسها. التحقق: مطار دمشق (33.41° ش، 36.52° ق) والنشابية (33.51° ش، 36.48° ق)، وبينهما نحو 11 كم، في خلية واحدة (متوسط ارتفاعها 1072 م): الفرق بين السلسلتين صفر تمامًا في Tmax وTmin ونقطة الندى والإشعاع والرياح على 3,652 يومًا مشتركًا (2002–2011).
 
-**ح3 — عدد الخلايا فوق سوريا** (حدود Natural Earth 1:10m؛ `scripts/tools/nasa_grid_cells.py`):
+**ح3 — عدد الخلايا فوق سوريا** (حدود Natural Earth 1:10m مع الجولان المحتل ضمن سوريا؛ `scripts/tools/syria_maps.py`):
 
 | الشبكة | حجم الخلية عند 35° ش | مركزها داخل سوريا | تلامس الحدود | مكافئ خلايا كاملة |
 |---|---|---|---|---|
-| الأرصاد ½° × ⅝° | 55.6 × 57.0 كم ≈ 3,170 كم² | 59 | 86 | 58.8 |
-| الإشعاع 1° × 1° | 111 × 91 كم ≈ 10,100 كم² | 18 | 34 | 18.4 |
+| الأرصاد ½° × ⅝° | 55.6 × 57.0 كم ≈ 3,170 كم² | 60 | 86 | 59.1 |
+| الإشعاع 1° × 1° | 111 × 91 كم ≈ 10,100 كم² | 18 | 34 | 18.5 |
 
-النتيجة: ناسا تصف مناخ سوريا اليومي بنحو 59 قيمة مستقلة لكل متغير أرصادي، ونحو 18 قيمة للإشعاع. كل تباين مناخي داخل الخلية (سهل/جبل، ساحل/داخل، وادٍ/هضبة) غير ممثل، وهو بالضبط ما تلتقطه معادلات التصحيح المحلية.
+النتيجة: ناسا تصف مناخ سوريا اليومي بنحو 60 قيمة مستقلة لكل متغير أرصادي، ونحو 18 قيمة للإشعاع. كل تباين مناخي داخل الخلية (سهل/جبل، ساحل/داخل، وادٍ/هضبة) غير ممثل، وهو بالضبط ما تلتقطه معادلات التصحيح المحلية.
 
 **ح4 — موقع محطتي الساحل في الشبكة.**
 - اللاذقية (35.52° ش، 35.78° ق) في الخلية المركزة على 35.5° ش، 35.625° ق. متوسط ارتفاعها 57 م، والجزء السوري منها 15% من مساحتها.
@@ -50,7 +50,7 @@
 
 ## English version (for the manuscript)
 
-**Spatial resolution of NASA POWER.** Meteorological parameters (temperature, humidity, wind) are taken from MERRA-2/GEOS on a ½° × ⅝° grid, whereas solar radiation comes from CERES/FLASHFlux on a 1° × 1° grid; the two are not remapped to a common grid (NASA POWER, Data Sources). Every location within a grid cell receives the same value. This was verified empirically: Damascus airport (33.41°N, 36.52°E) and Al-Nashabiyah (33.51°N, 36.48°E), about 11 km apart and in the same cell (mean cell elevation 1072 m), returned identical series of Tmax, Tmin, dew point, radiation and wind over 3,652 common days (2002–2011). Over Syria (Natural Earth 1:10m boundary), 59 meteorological cells (≈55.6 × 57.0 km, ≈3,170 km² at 35°N) have their centre inside the country (86 touch it; 58.8 full-cell equivalents), and 18 radiation cells (34 touching; 18.4 equivalents). NASA POWER therefore represents Syria's daily climate with about 59 independent values per meteorological variable and 18 for solar radiation; all sub-cell contrasts (plain–mountain, coast–inland, valley–plateau) are unresolved, and these are what the local correction equations capture.
+**Spatial resolution of NASA POWER.** Meteorological parameters (temperature, humidity, wind) are taken from MERRA-2/GEOS on a ½° × ⅝° grid, whereas solar radiation comes from CERES/FLASHFlux on a 1° × 1° grid; the two are not remapped to a common grid (NASA POWER, Data Sources). Every location within a grid cell receives the same value. This was verified empirically: Damascus airport (33.41°N, 36.52°E) and Al-Nashabiyah (33.51°N, 36.48°E), about 11 km apart and in the same cell (mean cell elevation 1072 m), returned identical series of Tmax, Tmin, dew point, radiation and wind over 3,652 common days (2002–2011). Over Syria (Natural Earth 1:10m boundary, with the occupied Golan included in Syria), 60 meteorological cells (≈55.6 × 57.0 km, ≈3,170 km² at 35°N) have their centre inside the country (86 touch it; 59.1 full-cell equivalents), and 18 radiation cells (34 touching; 18.5 equivalents). NASA POWER therefore represents Syria's daily climate with about 60 independent values per meteorological variable and 18 for solar radiation; all sub-cell contrasts (plain–mountain, coast–inland, valley–plateau) are unresolved, and these are what the local correction equations capture.
 
 **Coastal cells.** Latakia (35.52°N, 35.78°E) and Tartous (34.87°N, 35.88°E) lie in the cells centred at 35.5°N/35.625°E (mean elevation 57 m; Syrian land 15% of the cell) and 35.0°N/35.625°E (0.2 m; 5%). Both cells are predominantly sea, which explains the observed error pattern (NASA cooler by day, warmer by night, more humid; ET₀ underestimated by 11–13%). Most of the land of the two governorates lies in the adjacent mountain cells centred at 36.25°E. The column boundary is 35.9375°E, and the boundary between the two coastal cells is 35.25°N; the radiation-grid boundaries are 36.0°E and 35.0°N.
 
