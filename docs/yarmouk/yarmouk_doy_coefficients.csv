@@ -3,6 +3,10 @@ Mafraq (JO),tmax,add,-0.736,0.816,0.496,-0.268,-0.317,Hauran 32.5N 36.25E
 Mafraq (JO),tmin,add,-0.898,-0.078,0.718,0.005,0.337,Hauran 32.5N 36.25E
 Mafraq (JO),tdew,add,1.598,-0.837,-0.9,0.211,0.232,Hauran 32.5N 36.25E
 Mafraq (JO),u2,mult,0.654,-0.132,0.056,-0.025,0.032,Hauran 32.5N 36.25E
+Irbid (JO),tmax,add,-5.43,1.246,0.524,-0.142,-0.179,Lower Yarmouk 32.5N 35.625E
+Irbid (JO),tmin,add,0.252,-0.367,0.583,-0.019,0.076,Lower Yarmouk 32.5N 35.625E
+Irbid (JO),tdew,add,-0.829,-0.288,-1.09,0.271,0.258,Lower Yarmouk 32.5N 35.625E
+Irbid (JO),u2,mult,1.941,-0.208,0.492,-0.001,0.228,Lower Yarmouk 32.5N 35.625E
 Quneitra,tmax,add,-5.03,0.6,0.07,-0.213,0.089,Golan 33.0N 35.625E
 Quneitra,tmin,add,-2.282,-0.787,0.287,0.038,0.553,Golan 33.0N 35.625E
 Quneitra,tdew,add,-2.219,-0.629,-0.337,0.157,-0.374,Golan 33.0N 35.625E

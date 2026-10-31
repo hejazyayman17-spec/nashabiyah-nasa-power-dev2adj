@@ -527,51 +527,147 @@ Aleppo,North,u2_ratio,9,0.84,,
 Aleppo,North,u2_ratio,10,0.727,,
 Aleppo,North,u2_ratio,11,0.572,,
 Aleppo,North,u2_ratio,12,0.558,,
-Mafraq (JO),Hauran,tmax,1,-0.121,0.583,-0.705
-Mafraq (JO),Hauran,tmax,2,-0.106,0.583,-0.689
-Mafraq (JO),Hauran,tmax,3,-0.149,0.583,-0.733
-Mafraq (JO),Hauran,tmax,4,0.056,0.583,-0.527
-Mafraq (JO),Hauran,tmax,5,-0.601,0.583,-1.184
-Mafraq (JO),Hauran,tmax,6,-1.573,0.583,-2.156
-Mafraq (JO),Hauran,tmax,7,-1.923,0.583,-2.507
-Mafraq (JO),Hauran,tmax,8,-1.913,0.583,-2.496
-Mafraq (JO),Hauran,tmax,9,-1.485,0.583,-2.069
-Mafraq (JO),Hauran,tmax,10,-0.534,0.583,-1.117
-Mafraq (JO),Hauran,tmax,11,-0.186,0.583,-0.769
-Mafraq (JO),Hauran,tmax,12,-0.252,0.583,-0.835
-Mafraq (JO),Hauran,tmin,1,-0.499,0.583,-1.083
-Mafraq (JO),Hauran,tmin,2,-0.161,0.583,-0.745
-Mafraq (JO),Hauran,tmin,3,-0.211,0.583,-0.795
-Mafraq (JO),Hauran,tmin,4,-0.293,0.583,-0.876
-Mafraq (JO),Hauran,tmin,5,-0.513,0.583,-1.096
-Mafraq (JO),Hauran,tmin,6,-0.923,0.583,-1.507
-Mafraq (JO),Hauran,tmin,7,-0.904,0.583,-1.488
-Mafraq (JO),Hauran,tmin,8,-0.98,0.583,-1.563
-Mafraq (JO),Hauran,tmin,9,-1.302,0.583,-1.886
-Mafraq (JO),Hauran,tmin,10,-1.796,0.583,-2.38
-Mafraq (JO),Hauran,tmin,11,-1.849,0.583,-2.433
-Mafraq (JO),Hauran,tmin,12,-1.294,0.583,-1.877
-Mafraq (JO),Hauran,tdew,1,0.98,0.162,0.819
-Mafraq (JO),Hauran,tdew,2,0.961,0.162,0.8
-Mafraq (JO),Hauran,tdew,3,0.311,0.162,0.149
-Mafraq (JO),Hauran,tdew,4,0.362,0.162,0.201
-Mafraq (JO),Hauran,tdew,5,1.394,0.162,1.233
-Mafraq (JO),Hauran,tdew,6,2.647,0.162,2.486
-Mafraq (JO),Hauran,tdew,7,2.553,0.162,2.392
-Mafraq (JO),Hauran,tdew,8,2.85,0.162,2.689
-Mafraq (JO),Hauran,tdew,9,2.816,0.162,2.655
-Mafraq (JO),Hauran,tdew,10,2.197,0.162,2.035
-Mafraq (JO),Hauran,tdew,11,1.143,0.162,0.981
-Mafraq (JO),Hauran,tdew,12,0.901,0.162,0.74
-Mafraq (JO),Hauran,u2_ratio,1,0.535,,
-Mafraq (JO),Hauran,u2_ratio,2,0.608,,
-Mafraq (JO),Hauran,u2_ratio,3,0.695,,
-Mafraq (JO),Hauran,u2_ratio,4,0.743,,
-Mafraq (JO),Hauran,u2_ratio,5,0.77,,
-Mafraq (JO),Hauran,u2_ratio,6,0.755,,
-Mafraq (JO),Hauran,u2_ratio,7,0.766,,
-Mafraq (JO),Hauran,u2_ratio,8,0.742,,
-Mafraq (JO),Hauran,u2_ratio,9,0.69,,
-Mafraq (JO),Hauran,u2_ratio,10,0.573,,
-Mafraq (JO),Hauran,u2_ratio,11,0.475,,
-Mafraq (JO),Hauran,u2_ratio,12,0.467,,
+Mafraq (JO),Yarmouk,tmax,1,-0.121,0.583,-0.705
+Mafraq (JO),Yarmouk,tmax,2,-0.106,0.583,-0.689
+Mafraq (JO),Yarmouk,tmax,3,-0.149,0.583,-0.733
+Mafraq (JO),Yarmouk,tmax,4,0.056,0.583,-0.527
+Mafraq (JO),Yarmouk,tmax,5,-0.601,0.583,-1.184
+Mafraq (JO),Yarmouk,tmax,6,-1.573,0.583,-2.156
+Mafraq (JO),Yarmouk,tmax,7,-1.923,0.583,-2.507
+Mafraq (JO),Yarmouk,tmax,8,-1.913,0.583,-2.496
+Mafraq (JO),Yarmouk,tmax,9,-1.485,0.583,-2.069
+Mafraq (JO),Yarmouk,tmax,10,-0.534,0.583,-1.117
+Mafraq (JO),Yarmouk,tmax,11,-0.186,0.583,-0.769
+Mafraq (JO),Yarmouk,tmax,12,-0.252,0.583,-0.835
+Mafraq (JO),Yarmouk,tmin,1,-0.499,0.583,-1.083
+Mafraq (JO),Yarmouk,tmin,2,-0.161,0.583,-0.745
+Mafraq (JO),Yarmouk,tmin,3,-0.211,0.583,-0.795
+Mafraq (JO),Yarmouk,tmin,4,-0.293,0.583,-0.876
+Mafraq (JO),Yarmouk,tmin,5,-0.513,0.583,-1.096
+Mafraq (JO),Yarmouk,tmin,6,-0.923,0.583,-1.507
+Mafraq (JO),Yarmouk,tmin,7,-0.904,0.583,-1.488
+Mafraq (JO),Yarmouk,tmin,8,-0.98,0.583,-1.563
+Mafraq (JO),Yarmouk,tmin,9,-1.302,0.583,-1.886
+Mafraq (JO),Yarmouk,tmin,10,-1.796,0.583,-2.38
+Mafraq (JO),Yarmouk,tmin,11,-1.849,0.583,-2.433
+Mafraq (JO),Yarmouk,tmin,12,-1.294,0.583,-1.877
+Mafraq (JO),Yarmouk,tdew,1,0.98,0.162,0.819
+Mafraq (JO),Yarmouk,tdew,2,0.961,0.162,0.8
+Mafraq (JO),Yarmouk,tdew,3,0.311,0.162,0.149
+Mafraq (JO),Yarmouk,tdew,4,0.362,0.162,0.201
+Mafraq (JO),Yarmouk,tdew,5,1.394,0.162,1.233
+Mafraq (JO),Yarmouk,tdew,6,2.647,0.162,2.486
+Mafraq (JO),Yarmouk,tdew,7,2.553,0.162,2.392
+Mafraq (JO),Yarmouk,tdew,8,2.85,0.162,2.689
+Mafraq (JO),Yarmouk,tdew,9,2.816,0.162,2.655
+Mafraq (JO),Yarmouk,tdew,10,2.197,0.162,2.035
+Mafraq (JO),Yarmouk,tdew,11,1.143,0.162,0.981
+Mafraq (JO),Yarmouk,tdew,12,0.901,0.162,0.74
+Mafraq (JO),Yarmouk,u2_ratio,1,0.535,,
+Mafraq (JO),Yarmouk,u2_ratio,2,0.608,,
+Mafraq (JO),Yarmouk,u2_ratio,3,0.695,,
+Mafraq (JO),Yarmouk,u2_ratio,4,0.743,,
+Mafraq (JO),Yarmouk,u2_ratio,5,0.77,,
+Mafraq (JO),Yarmouk,u2_ratio,6,0.755,,
+Mafraq (JO),Yarmouk,u2_ratio,7,0.766,,
+Mafraq (JO),Yarmouk,u2_ratio,8,0.742,,
+Mafraq (JO),Yarmouk,u2_ratio,9,0.69,,
+Mafraq (JO),Yarmouk,u2_ratio,10,0.573,,
+Mafraq (JO),Yarmouk,u2_ratio,11,0.475,,
+Mafraq (JO),Yarmouk,u2_ratio,12,0.467,,
+Irbid (JO),Yarmouk,tmax,1,-4.32,-3.056,-1.264
+Irbid (JO),Yarmouk,tmax,2,-4.296,-3.056,-1.24
+Irbid (JO),Yarmouk,tmax,3,-4.656,-3.056,-1.6
+Irbid (JO),Yarmouk,tmax,4,-5.035,-3.056,-1.979
+Irbid (JO),Yarmouk,tmax,5,-5.653,-3.056,-2.597
+Irbid (JO),Yarmouk,tmax,6,-6.595,-3.056,-3.54
+Irbid (JO),Yarmouk,tmax,7,-6.882,-3.056,-3.826
+Irbid (JO),Yarmouk,tmax,8,-6.889,-3.056,-3.833
+Irbid (JO),Yarmouk,tmax,9,-6.24,-3.056,-3.184
+Irbid (JO),Yarmouk,tmax,10,-5.345,-3.056,-2.289
+Irbid (JO),Yarmouk,tmax,11,-4.729,-3.056,-1.673
+Irbid (JO),Yarmouk,tmax,12,-4.467,-3.056,-1.411
+Irbid (JO),Yarmouk,tmin,1,0.158,-3.056,3.214
+Irbid (JO),Yarmouk,tmin,2,0.438,-3.056,3.494
+Irbid (JO),Yarmouk,tmin,3,0.687,-3.056,3.743
+Irbid (JO),Yarmouk,tmin,4,0.897,-3.056,3.953
+Irbid (JO),Yarmouk,tmin,5,0.985,-3.056,4.041
+Irbid (JO),Yarmouk,tmin,6,0.56,-3.056,3.616
+Irbid (JO),Yarmouk,tmin,7,0.531,-3.056,3.587
+Irbid (JO),Yarmouk,tmin,8,0.117,-3.056,3.173
+Irbid (JO),Yarmouk,tmin,9,-0.039,-3.056,3.017
+Irbid (JO),Yarmouk,tmin,10,-0.395,-3.056,2.661
+Irbid (JO),Yarmouk,tmin,11,-0.654,-3.056,2.402
+Irbid (JO),Yarmouk,tmin,12,-0.244,-3.056,2.812
+Irbid (JO),Yarmouk,tdew,1,-1.216,-0.846,-0.37
+Irbid (JO),Yarmouk,tdew,2,-1.524,-0.846,-0.678
+Irbid (JO),Yarmouk,tdew,3,-1.875,-0.846,-1.029
+Irbid (JO),Yarmouk,tdew,4,-2.167,-0.846,-1.321
+Irbid (JO),Yarmouk,tdew,5,-1.869,-0.846,-1.022
+Irbid (JO),Yarmouk,tdew,6,-0.543,-0.846,0.303
+Irbid (JO),Yarmouk,tdew,7,0.022,-0.846,0.869
+Irbid (JO),Yarmouk,tdew,8,0.375,-0.846,1.221
+Irbid (JO),Yarmouk,tdew,9,0.104,-0.846,0.95
+Irbid (JO),Yarmouk,tdew,10,-0.183,-0.846,0.663
+Irbid (JO),Yarmouk,tdew,11,-0.498,-0.846,0.348
+Irbid (JO),Yarmouk,tdew,12,-0.628,-0.846,0.219
+Irbid (JO),Yarmouk,u2_ratio,1,1.84,,
+Irbid (JO),Yarmouk,u2_ratio,2,2.158,,
+Irbid (JO),Yarmouk,u2_ratio,3,2.429,,
+Irbid (JO),Yarmouk,u2_ratio,4,2.337,,
+Irbid (JO),Yarmouk,u2_ratio,5,2.145,,
+Irbid (JO),Yarmouk,u2_ratio,6,2.098,,
+Irbid (JO),Yarmouk,u2_ratio,7,2.112,,
+Irbid (JO),Yarmouk,u2_ratio,8,1.984,,
+Irbid (JO),Yarmouk,u2_ratio,9,1.628,,
+Irbid (JO),Yarmouk,u2_ratio,10,1.208,,
+Irbid (JO),Yarmouk,u2_ratio,11,1.189,,
+Irbid (JO),Yarmouk,u2_ratio,12,1.41,,
+Prince Hasan (JO),Badia,tmax,1,-0.402,-0.081,-0.321
+Prince Hasan (JO),Badia,tmax,2,-0.432,-0.081,-0.351
+Prince Hasan (JO),Badia,tmax,3,-0.385,-0.081,-0.304
+Prince Hasan (JO),Badia,tmax,4,-0.44,-0.081,-0.359
+Prince Hasan (JO),Badia,tmax,5,-0.599,-0.081,-0.518
+Prince Hasan (JO),Badia,tmax,6,-0.378,-0.081,-0.297
+Prince Hasan (JO),Badia,tmax,7,0.005,-0.081,0.086
+Prince Hasan (JO),Badia,tmax,8,0.1,-0.081,0.181
+Prince Hasan (JO),Badia,tmax,9,-0.161,-0.081,-0.08
+Prince Hasan (JO),Badia,tmax,10,-0.34,-0.081,-0.259
+Prince Hasan (JO),Badia,tmax,11,-0.283,-0.081,-0.202
+Prince Hasan (JO),Badia,tmax,12,-0.211,-0.081,-0.13
+Prince Hasan (JO),Badia,tmin,1,0.968,-0.081,1.049
+Prince Hasan (JO),Badia,tmin,2,1.329,-0.081,1.41
+Prince Hasan (JO),Badia,tmin,3,1.597,-0.081,1.678
+Prince Hasan (JO),Badia,tmin,4,1.802,-0.081,1.882
+Prince Hasan (JO),Badia,tmin,5,1.8,-0.081,1.881
+Prince Hasan (JO),Badia,tmin,6,1.956,-0.081,2.037
+Prince Hasan (JO),Badia,tmin,7,2.095,-0.081,2.176
+Prince Hasan (JO),Badia,tmin,8,1.613,-0.081,1.693
+Prince Hasan (JO),Badia,tmin,9,0.952,-0.081,1.033
+Prince Hasan (JO),Badia,tmin,10,0.363,-0.081,0.444
+Prince Hasan (JO),Badia,tmin,11,0.24,-0.081,0.321
+Prince Hasan (JO),Badia,tmin,12,0.549,-0.081,0.63
+Prince Hasan (JO),Badia,tdew,1,0.744,-0.022,0.767
+Prince Hasan (JO),Badia,tdew,2,0.794,-0.022,0.816
+Prince Hasan (JO),Badia,tdew,3,0.582,-0.022,0.604
+Prince Hasan (JO),Badia,tdew,4,1.752,-0.022,1.775
+Prince Hasan (JO),Badia,tdew,5,2.81,-0.022,2.833
+Prince Hasan (JO),Badia,tdew,6,3.444,-0.022,3.466
+Prince Hasan (JO),Badia,tdew,7,3.386,-0.022,3.408
+Prince Hasan (JO),Badia,tdew,8,3.288,-0.022,3.311
+Prince Hasan (JO),Badia,tdew,9,3.363,-0.022,3.386
+Prince Hasan (JO),Badia,tdew,10,2.952,-0.022,2.974
+Prince Hasan (JO),Badia,tdew,11,1.88,-0.022,1.902
+Prince Hasan (JO),Badia,tdew,12,1.049,-0.022,1.072
+Prince Hasan (JO),Badia,u2_ratio,1,0.731,,
+Prince Hasan (JO),Badia,u2_ratio,2,0.846,,
+Prince Hasan (JO),Badia,u2_ratio,3,0.938,,
+Prince Hasan (JO),Badia,u2_ratio,4,0.952,,
+Prince Hasan (JO),Badia,u2_ratio,5,0.878,,
+Prince Hasan (JO),Badia,u2_ratio,6,0.748,,
+Prince Hasan (JO),Badia,u2_ratio,7,0.698,,
+Prince Hasan (JO),Badia,u2_ratio,8,0.636,,
+Prince Hasan (JO),Badia,u2_ratio,9,0.669,,
+Prince Hasan (JO),Badia,u2_ratio,10,0.695,,
+Prince Hasan (JO),Badia,u2_ratio,11,0.685,,
+Prince Hasan (JO),Badia,u2_ratio,12,0.65,,
