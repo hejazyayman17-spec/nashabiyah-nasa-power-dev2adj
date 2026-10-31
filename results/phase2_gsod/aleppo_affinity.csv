@@ -1,0 +1,7 @@
+equation from,n,bias_%,rmse_mm,mean_abs_monthly_bias_%,worst_month_%
+none (NASA raw),6380,2.76,0.45,5.05,13.19
+interior: Hama,6380,1.37,0.46,3.73,-7.51
+"interior: Badia (Palmyra, Deir ez-Zor)",6380,3.16,0.49,3.06,7.15
+"interior: Jazira (Raqqa, Qamishli)",6380,-1.99,0.41,2.93,8.07
+border: Gaziantep + Kilis,6380,3.98,0.44,7.18,18.38
+border: Gaziantep + Kilis + Sanliurfa,6380,3.54,0.42,6.67,17.94
