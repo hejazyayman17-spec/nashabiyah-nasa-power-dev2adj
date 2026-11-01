@@ -59,6 +59,17 @@ def unc_met(st):
     return [round(float(r.rmse_doy), 3) for _, r in e.sort_values('month').iterrows()]
 
 
+# Monthly ET0 RMSE after LOYO correction from the StatSuite export (run scripts/statsuite_export.py first)
+ss = pd.read_csv(os.path.join(R, 'statsuite', 'monthly_rmse_corrected.csv'))
+
+
+def unc_statsuite(site, var):
+    s = ss[(ss.site == site) & (ss.variable == var)].set_index('month').RMSE.reindex(range(1, 13))
+    # months without pairs (Nashabiyah Jun-Jul: no complete Rs/wind days): circular linear interpolation
+    s = pd.concat([s, s, s]).reset_index(drop=True).interpolate().iloc[12:24]
+    return [round(float(x), 3) for x in s]
+
+
 # Hama cell: fitted here from GSOD Hama (the Hama-cell script reported but did not store coefficients)
 hm = read_gsod('40030099999')[['tmax', 'tmin', 'tdew']].join(io.read_power('power_hama_cell_035d13N_036d66E.csv'), how='inner')
 hm.loc[hm.tdew > hm.tmin + 3, 'tdew'] = np.nan
@@ -81,17 +92,15 @@ def add_cell(name_ar, name, lat, lon, station, region, eq, wind=None, rs=None, u
 
 add_cell('الغوطة (النشابية)', 'Ghouta', 33.5097, 36.4831, 'Al-Nashabiyah electronic 2024-26 + airport + manual', 'Barada-Awaj',
          {'tmax': coef(gh, 'Tmax', 'Tmax', 'variable'), 'tmin': coef(gh, 'Tmin', 'Tmin', 'variable'), 'tdew': coef(gh, 'Tdew', 'Tdew', 'variable')},
-         wind=coef(gh, 'u2', 'u2', 'variable'), rs=coef(gh, 'Rs', 'Rs', 'variable'), unc=[0.435] * 12, site_type='protected',
+         wind=coef(gh, 'u2', 'u2', 'variable'), rs=coef(gh, 'Rs', 'Rs', 'variable'), unc=unc_statsuite('Nashabiyah', 'ET0'), site_type='protected',
          notes=['معامل الرياح من موقع محمي بالأشجار؛ لموقع مكشوف (مثل المطار) أدخل معامل رياح مقاسًا أو اختر نوع موقع مكشوف'])
 add_cell('الجولان (القنيطرة)', 'Golan', 33.125, 35.8222, 'Quneitra Met 1995-2022 (+Har-Knaan, station A)', 'Yarmouk',
          {v: coef(met, 'Quneitra', v) for v in ('tmax', 'tmin', 'tdew')}, unc=unc_met('Quneitra'),
          notes=['العظمى خاصية الخلية؛ الصغرى تختلف حتى 3°م حسب الموضع (هضبة/قمة)'])
 add_cell('حمص', 'Homs', 34.7292, 36.725, 'Homs Met 1995-2022', 'Orontes',
          {v: coef(met, 'Homs', v) for v in ('tmax', 'tmin', 'tdew')}, unc=unc_met('Homs'))
-hama_rmse = pd.read_csv(os.path.join(R, 'phase2_hama', 'et0.csv'))
-hama_rmse = float(hama_rmse[(hama_rmse.station == 'Hama') & (hama_rmse.case == 'equation from Hama')].rmse.iloc[0])
 add_cell('حماة (تيزين، حماة)', 'Hama', 35.117, 36.75, 'Hama GSOD 1990-2024 (Tizin agrees)', 'Orontes', hama,
-         unc=[round(hama_rmse, 3)] * 12,
+         unc=unc_statsuite('Hama', 'ET0_TRH'),
          notes=['لا تشمل الغاب ومصياف (الخلية الغربية)'])
 for nm_ar, nm, lat, lon in (('اللاذقية', 'Latakia', 35.5236, 35.7792), ('طرطوس', 'Tartous', 34.8711, 35.8825)):
     add_cell(f'الساحل ({nm_ar})', f'Coast-{nm}', lat, lon, 'Latakia + Tartous Met 1995-2022 (pooled)', 'Coast',
