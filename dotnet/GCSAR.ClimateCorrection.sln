@@ -7,6 +7,8 @@ Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "GCSAR.ClimateCorrection", "
 EndProject
 Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "GCSAR.ClimateCorrection.Tests", "GCSAR.ClimateCorrection.Tests\GCSAR.ClimateCorrection.Tests.csproj", "{FDEB48AC-6A74-4F73-8150-ABDA442FEA28}"
 EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "GCSAR.ClimateCorrection.Studio", "GCSAR.ClimateCorrection.Studio\GCSAR.ClimateCorrection.Studio.csproj", "{4514C303-BF93-4C67-8641-59EBEFB2C3C8}"
+EndProject
 Global
 	GlobalSection(SolutionConfigurationPlatforms) = preSolution
 		Debug|Any CPU = Debug|Any CPU
@@ -24,5 +26,9 @@ Global
 		{FDEB48AC-6A74-4F73-8150-ABDA442FEA28}.Debug|Any CPU.Build.0 = Debug|Any CPU
 		{FDEB48AC-6A74-4F73-8150-ABDA442FEA28}.Release|Any CPU.ActiveCfg = Release|Any CPU
 		{FDEB48AC-6A74-4F73-8150-ABDA442FEA28}.Release|Any CPU.Build.0 = Release|Any CPU
+		{4514C303-BF93-4C67-8641-59EBEFB2C3C8}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{4514C303-BF93-4C67-8641-59EBEFB2C3C8}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{4514C303-BF93-4C67-8641-59EBEFB2C3C8}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{4514C303-BF93-4C67-8641-59EBEFB2C3C8}.Release|Any CPU.Build.0 = Release|Any CPU
 	EndGlobalSection
 EndGlobal

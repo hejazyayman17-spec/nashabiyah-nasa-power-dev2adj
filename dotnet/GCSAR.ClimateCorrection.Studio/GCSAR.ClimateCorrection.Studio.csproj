@@ -1,0 +1,16 @@
+<Project Sdk="Microsoft.NET.Sdk.Web">
+
+  <!-- Standalone tool: local web server + Arabic interface in the browser. Runs offline except the NASA fetch. -->
+  <PropertyGroup>
+    <TargetFramework>net8.0</TargetFramework>
+    <Nullable>enable</Nullable>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <AssemblyName>GCSAR.ClimateCorrection.Studio</AssemblyName>
+    <Version>0.1.0</Version>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <ProjectReference Include="..\GCSAR.ClimateCorrection\GCSAR.ClimateCorrection.csproj" />
+  </ItemGroup>
+
+</Project>

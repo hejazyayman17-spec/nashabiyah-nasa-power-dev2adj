@@ -1,0 +1,260 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>تصحيح بيانات ناسا</title>
+<style>
+:root{--bg:#f9f9f7;--surface:#fcfcfb;--ink:#0b0b0b;--ink2:#52514e;--muted:#898781;--hair:#e1e0d9;--axis:#c3c2b7;
+ --blue:#2a78d6;--blue-l:#cde2fb;--orange:#eb6834;--warn-bg:#f9eeda;--warn:#8a5a00;--ok:#006300;--card:#fff}
+@media (prefers-color-scheme:dark){:root{--bg:#0d0d0d;--surface:#1a1a19;--ink:#f0efec;--ink2:#c3c2b7;--muted:#898781;--hair:#2c2c2a;
+ --axis:#383835;--blue:#3987e5;--blue-l:#184f95;--orange:#d95926;--warn-bg:#3a2f18;--warn:#fab219;--ok:#0ca30c;--card:#151514}}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:"Segoe UI",Tahoma,"Noto Sans Arabic",Arial,sans-serif;font-size:15px;line-height:1.55}
+header{padding:20px 24px 8px}
+h1{font-size:22px;margin:0}
+.sub{color:var(--ink2);font-size:13.5px}
+main{display:grid;grid-template-columns:340px minmax(0,1fr);gap:16px;padding:12px 24px 32px;align-items:start}
+@media (max-width:900px){main{grid-template-columns:minmax(0,1fr);padding:12px 16px}}
+.card,.results{min-width:0}
+.card{background:var(--card);border:1px solid var(--hair);border-radius:10px;padding:16px}
+.card h2{font-size:15.5px;margin:0 0 10px}
+label{display:block;font-size:13px;color:var(--ink2);margin:8px 0 3px}
+input,select{width:100%;padding:7px 9px;border:1px solid var(--axis);border-radius:6px;background:var(--surface);color:var(--ink);font:inherit;font-size:14px}
+.row{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.tabs{display:flex;gap:6px;margin:14px 0 4px}
+.tabs button{flex:1;padding:7px;border:1px solid var(--axis);background:var(--surface);color:var(--ink);border-radius:6px;cursor:pointer;font:inherit;font-size:13.5px}
+.tabs button.on{background:var(--blue);color:#fff;border-color:var(--blue)}
+.btn{margin-top:14px;width:100%;padding:10px;border:0;border-radius:7px;background:var(--blue);color:#fff;font:inherit;font-weight:600;cursor:pointer}
+.btn:disabled{opacity:.5;cursor:default}
+.btn.ghost{background:transparent;color:var(--blue);border:1px solid var(--blue);width:auto;padding:6px 12px;margin:0}
+.level{display:inline-block;padding:2px 10px;border-radius:999px;font-size:12.5px;font-weight:600;color:#fff;background:var(--blue)}
+.level.l2{background:#6250d6}.level.l1{background:#898781}
+.kv{display:grid;grid-template-columns:auto 1fr;gap:3px 10px;font-size:13.5px;margin-top:8px}
+.kv dt{color:var(--ink2)}.kv dd{margin:0}
+.warn{background:var(--warn-bg);color:var(--warn);border-radius:6px;padding:7px 10px;font-size:13px;margin-top:6px}
+.tiles{display:grid;grid-template-columns:repeat(4,1fr);gap:10px}
+@media (max-width:700px){.tiles{grid-template-columns:repeat(2,1fr)}}
+.tile{background:var(--card);border:1px solid var(--hair);border-radius:10px;padding:12px}
+.tile .v{font-size:24px;font-weight:600}.tile .l{font-size:12.5px;color:var(--ink2)}
+.results{display:grid;gap:16px}
+table{border-collapse:collapse;width:100%;font-size:13px;font-variant-numeric:tabular-nums}
+th,td{padding:5px 8px;border-bottom:1px solid var(--hair);text-align:center}
+td,.tile .v{direction:ltr;unicode-bidi:isolate}
+th{color:var(--ink2);font-weight:600;position:sticky;top:0;background:var(--card)}
+.scroll{max-height:360px;overflow:auto}
+.legend{display:flex;gap:16px;font-size:13px;color:var(--ink2);margin:4px 0 6px;flex-wrap:wrap}
+.legend i{display:inline-block;width:18px;height:3px;border-radius:2px;vertical-align:middle;margin-left:6px}
+.err{color:#d03b3b;font-size:13.5px;margin-top:8px}
+.muted{color:var(--muted);font-size:12.5px}
+#tip{position:fixed;pointer-events:none;background:var(--card);border:1px solid var(--axis);border-radius:6px;padding:6px 9px;font-size:12.5px;display:none;box-shadow:0 2px 8px rgba(0,0,0,.12)}
+.hidden{display:none}
+</style>
+</head>
+<body>
+<header>
+  <h1>تصحيح بيانات ناسا POWER لسوريا</h1>
+  <div class="sub">الهيئة العامة للبحوث العلمية الزراعية — تصحيح الحرارة والرطوبة والإشعاع والرياح ثم إعادة حساب ET₀ (FAO-56) مع هامش الخطأ</div>
+</header>
+<main>
+  <section class="card" aria-label="الموقع والبيانات">
+    <h2>الموقع</h2>
+    <label for="preset">موقع جاهز</label>
+    <select id="preset"></select>
+    <div class="row">
+      <div><label for="lat">خط العرض</label><input id="lat" type="number" step="0.0001" value="33.5097"></div>
+      <div><label for="lon">خط الطول</label><input id="lon" type="number" step="0.0001" value="36.4831"></div>
+    </div>
+    <div class="row">
+      <div><label for="elev">الارتفاع (م)</label><input id="elev" type="number" value="618"></div>
+      <div><label for="stype">نوع الموقع</label>
+        <select id="stype"><option value="Protected">محمي (أشجار)</option><option value="Ordinary" selected>عادي</option><option value="Exposed">مكشوف</option></select></div>
+    </div>
+    <label for="wind">معامل رياح مقاس (اختياري)</label>
+    <input id="wind" type="number" step="0.01" placeholder="مثال 0.70 — رياح الموقع على 2 م ÷ رياح ناسا">
+
+    <div id="resolve" class="hidden" style="margin-top:12px"></div>
+
+    <div class="tabs" role="tablist">
+      <button id="tFile" class="on" role="tab">ملف ناسا CSV</button>
+      <button id="tFetch" role="tab">جلب من ناسا</button>
+    </div>
+    <div id="pFile">
+      <label for="file">ملف NASA POWER اليومي (CSV)</label>
+      <input id="file" type="file" accept=".csv,text/csv">
+      <div class="muted">من موقع power.larc.nasa.gov بالمتغيرات T2M_MAX, T2M_MIN, T2MDEW, ALLSKY_SFC_SW_DWN, WS2M</div>
+    </div>
+    <div id="pFetch" class="hidden">
+      <div class="row">
+        <div><label for="d1">من</label><input id="d1" type="date" value="2024-01-01"></div>
+        <div><label for="d2">إلى</label><input id="d2" type="date" value="2024-12-31"></div>
+      </div>
+      <div class="muted">يحتاج اتصالًا بالإنترنت (يستخدم إعدادات الوكيل في النظام)</div>
+    </div>
+    <button id="run" class="btn">تصحيح</button>
+    <div id="err" class="err"></div>
+  </section>
+
+  <section class="results" aria-label="النتائج">
+    <div id="empty" class="card"><h2>النتائج</h2><div class="muted">أدخل الموقع وحمّل ملف ناسا أو اجلبه، ثم اضغط «تصحيح».</div></div>
+    <div id="out" class="hidden results">
+      <div class="tiles" id="tiles"></div>
+      <div class="card">
+        <h2 id="ctitle">ET₀ الشهري: ناسا الخام والمصحح</h2>
+        <div class="legend"><span><i style="background:var(--orange)"></i>ناسا الخام</span><span><i style="background:var(--blue)"></i>المصحح</span><span><i style="background:var(--blue-l);height:10px"></i>هامش الخطأ</span></div>
+        <div id="chart"></div>
+      </div>
+      <div class="card">
+        <div style="display:flex;justify-content:space-between;align-items:center"><h2 style="margin:0">المتوسطات الشهرية</h2>
+          <button id="csv" class="btn ghost">تصدير البيانات اليومية (CSV)</button></div>
+        <div class="scroll" style="margin-top:8px"><table id="mt"></table></div>
+      </div>
+      <div class="card">
+        <h2>البيانات اليومية المصححة</h2>
+        <div class="scroll"><table id="dt"></table></div>
+      </div>
+    </div>
+  </section>
+</main>
+<div id="tip"></div>
+<script>
+const $ = id => document.getElementById(id);
+const PRESETS = [
+  ['النشابية (الغوطة)', 33.5097, 36.4831, 618, 'Protected'],
+  ['مطار دمشق', 33.4115, 36.5156, 616, 'Exposed'],
+  ['القنيطرة', 33.125, 35.8222, 941, 'Ordinary'],
+  ['حمص', 34.7292, 36.725, 483, 'Ordinary'],
+  ['حماة', 35.117, 36.75, 303, 'Ordinary'],
+  ['سلمية', 35.0, 37.033, 481, 'Ordinary'],
+  ['اللاذقية (السهل الساحلي)', 35.5236, 35.7792, 7, 'Ordinary'],
+  ['طرطوس', 34.8711, 35.8825, 5, 'Ordinary'],
+  ['حلب', 36.181, 37.224, 389, 'Ordinary'],
+  ['الرقة', 35.933, 39.017, 246, 'Ordinary'],
+  ['دير الزور', 35.285, 40.176, 213, 'Ordinary'],
+  ['الحسكة', 36.5, 40.75, 308, 'Ordinary'],
+  ['القامشلي', 37.021, 41.191, 451, 'Ordinary'],
+  ['تدمر', 34.557, 38.317, 403, 'Ordinary'],
+  ['درعا (حوران)', 32.618, 36.102, 543, 'Ordinary'],
+  ['السويداء', 32.709, 36.566, 1000, 'Ordinary'],
+  ['الغاب', 35.5, 36.35, 180, 'Ordinary'],
+];
+$('preset').innerHTML = '<option value="">— اختر —</option>' + PRESETS.map((p, i) => `<option value="${i}">${p[0]}</option>`).join('');
+$('preset').onchange = e => {
+  const p = PRESETS[e.target.value]; if (!p) return;
+  [$('lat').value, $('lon').value, $('elev').value, $('stype').value] = [p[1], p[2], p[3], p[4]]; stale(); resolve();
+};
+let mode = 'file', last = null;
+$('tFile').onclick = () => { mode = 'file'; $('tFile').classList.add('on'); $('tFetch').classList.remove('on'); $('pFile').classList.remove('hidden'); $('pFetch').classList.add('hidden'); };
+$('tFetch').onclick = () => { mode = 'fetch'; $('tFetch').classList.add('on'); $('tFile').classList.remove('on'); $('pFetch').classList.remove('hidden'); $('pFile').classList.add('hidden'); };
+
+const site = () => ({ lat: +$('lat').value, lon: +$('lon').value, elevation: +$('elev').value, siteType: $('stype').value,
+                      measuredWindFactor: $('wind').value ? +$('wind').value : null });
+const esc = s => String(s).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
+
+function showResolution(r) {
+  const box = $('resolve');
+  box.classList.remove('hidden');
+  const names = { 3: 'المستوى 3 — الخلية', 2: 'المستوى 2 — الإقليم', 1: 'المستوى 1 — الرياح فقط' };
+  box.innerHTML = `<span class="level l${r.level}">${names[r.level]}</span>
+    <dl class="kv"><dt>التصحيح</dt><dd>${esc(r.description)}</dd><dt>الرياح</dt><dd>${esc(r.wind)}</dd></dl>` +
+    r.warnings.map(w => `<div class="warn">${esc(w)}</div>`).join('');
+}
+let rt;
+async function resolve() {
+  clearTimeout(rt);
+  rt = setTimeout(async () => {
+    const r = await fetch('/api/resolve', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(site()) });
+    if (r.ok) showResolution(await r.json());
+  }, 250);
+}
+function stale() {
+  if (!last) return;
+  last = null; $('out').classList.add('hidden'); $('empty').classList.remove('hidden');
+  $('empty').innerHTML = '<h2>النتائج</h2><div class="muted">تغيّر الموقع: اضغط «تصحيح» لحساب النتائج للموقع الجديد.</div>';
+}
+['lat', 'lon', 'elev', 'stype', 'wind'].forEach(id => $(id).addEventListener('input', () => { stale(); resolve(); }));
+resolve();
+
+$('run').onclick = async () => {
+  $('err').textContent = '';
+  const body = { site: site() };
+  if (mode === 'file') {
+    const f = $('file').files[0];
+    if (!f) { $('err').textContent = 'اختر ملف ناسا أولًا'; return; }
+    body.csv = await f.text();
+  } else { body.start = $('d1').value; body.end = $('d2').value; }
+  $('run').disabled = true; $('run').textContent = 'جارٍ التصحيح…';
+  try {
+    const r = await fetch('/api/run', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(body) });
+    const j = await r.json();
+    if (!r.ok) { $('err').textContent = j.error || 'خطأ'; return; }
+    last = j; render(j);
+  } catch (e) { $('err').textContent = 'تعذّر الاتصال: ' + e.message; }
+  finally { $('run').disabled = false; $('run').textContent = 'تصحيح'; }
+};
+
+function render(j) {
+  showResolution(j.resolution);
+  $('empty').classList.add('hidden'); $('out').classList.remove('hidden');
+  const s = j.summary, diff = (100 * (s.et0Raw / s.et0 - 1)).toFixed(1);
+  $('tiles').innerHTML = [
+    [s.days.toLocaleString('ar'), `يومًا (${s.from} → ${s.to})`],
+    [s.et0Raw.toFixed(2), 'ET₀ ناسا الخام، مم/يوم'],
+    [s.et0.toFixed(2), 'ET₀ المصحح، مم/يوم'],
+    [(diff > 0 ? '+' : '') + diff + '%', `انحياز ناسا الخام · الهامش <span dir="ltr">±${s.unc.toFixed(2)}</span> مم`],
+  ].map(([v, l]) => `<div class="tile"><div class="v">${v}</div><div class="l">${l}</div></div>`).join('');
+  chart(j.monthly);
+  $('mt').innerHTML = '<tr><th>الشهر</th><th>أيام</th><th>ET₀ الخام</th><th>ET₀ المصحح</th><th>الهامش ±</th><th>انحياز الخام %</th></tr>' +
+    j.monthly.map(m => `<tr><td>${m.ym}</td><td>${m.days}</td><td>${m.et0Raw.toFixed(2)}</td><td>${m.et0.toFixed(2)}</td><td>${m.unc.toFixed(2)}</td><td>${m.diffPct > 0 ? '+' : ''}${m.diffPct}</td></tr>`).join('');
+  $('dt').innerHTML = '<tr><th>التاريخ</th><th>العظمى</th><th>الصغرى</th><th>الندى</th><th>الإشعاع</th><th>الرياح 2م</th><th>ET₀ الخام</th><th>ET₀ المصحح</th><th>±</th></tr>' +
+    j.daily.map(d => `<tr>${d.map((v, i) => `<td>${i ? (+v).toFixed(i === 5 ? 2 : (i >= 6 ? 2 : 1)) : v}</td>`).join('')}</tr>`).join('');
+}
+
+const MONTHS = ['كانون الثاني','شباط','آذار','نيسان','أيار','حزيران','تموز','آب','أيلول','تشرين الأول','تشرين الثاني','كانون الأول'];
+function chart(all) {
+  // long records: mean of each calendar month (what irrigation planning needs); short records: month by month
+  let ms = all;
+  if (all.length > 36) {
+    ms = MONTHS.map((name, k) => {
+      const g = all.filter(m => +m.ym.slice(5) === k + 1), w = g.reduce((a, m) => a + m.days, 0);
+      const avg = f => g.reduce((a, m) => a + m[f] * m.days, 0) / w;
+      return { ym: name, et0Raw: avg('et0Raw'), et0: avg('et0'), unc: avg('unc') };
+    }).reverse();   // right-to-left: January on the right
+    $('ctitle').textContent = `ET₀ حسب شهر السنة (متوسط ${Math.round(all.length / 12)} سنة): ناسا الخام والمصحح`;
+  } else $('ctitle').textContent = 'ET₀ الشهري: ناسا الخام والمصحح';
+  const W = Math.max(560, $('chart').clientWidth || 640), H = 290, P = { l: 44, r: 16, t: 30, b: 34 };
+  const n = ms.length, x = i => W - P.r - (i + 0.5) * (W - P.l - P.r) / n;          // right-to-left time axis
+  const ymax = Math.ceil(Math.max(...ms.map(m => Math.max(m.et0Raw, m.et0 + m.unc))) + 0.5);
+  const y = v => P.t + (H - P.t - P.b) * (1 - v / ymax);
+  let g = '';
+  for (let v = 0; v <= ymax; v += ymax > 8 ? 2 : 1)
+    g += `<line x1="${P.l}" x2="${W - P.r}" y1="${y(v)}" y2="${y(v)}" stroke="var(--hair)"/><text x="${P.l - 6}" y="${y(v) + 4}" text-anchor="end" font-size="11" fill="var(--muted)">${v}</text>`;
+  const step = Math.ceil(n / 12);
+  ms.forEach((m, i) => { if (i % step === 0) g += `<text x="${x(i)}" y="${H - 12}" text-anchor="middle" font-size="11" fill="var(--muted)">${m.ym}</text>`; });
+  const band = ms.map((m, i) => `${x(i)},${y(m.et0 + m.unc)}`).join(' ') + ' ' + ms.map((m, i) => `${x(i)},${y(Math.max(0, m.et0 - m.unc))}`).reverse().join(' ');
+  const line = k => ms.map((m, i) => `${x(i)},${y(m[k])}`).join(' ');
+  let pts = ms.map((m, i) => `<rect x="${x(i) - (W - P.l - P.r) / n / 2}" y="${P.t}" width="${(W - P.l - P.r) / n}" height="${H - P.t - P.b}" fill="transparent" data-i="${i}"/>`).join('');
+  $('chart').innerHTML = `<svg width="100%" viewBox="0 0 ${W} ${H}" role="img" aria-label="ET0 الشهري">
+    ${g}<polygon points="${band}" fill="var(--blue-l)" opacity=".8"/>
+    <polyline points="${line('et0Raw')}" fill="none" stroke="var(--orange)" stroke-width="2"/>
+    <polyline points="${line('et0')}" fill="none" stroke="var(--blue)" stroke-width="2"/>
+    <text x="${P.l - 6}" y="14" font-size="11" fill="var(--muted)">مم/يوم</text>${pts}</svg>`;
+  $('chart').querySelectorAll('rect[data-i]').forEach(r => {
+    r.onmousemove = e => { const m = ms[r.dataset.i]; const t = $('tip'); t.style.display = 'block';
+      t.style.left = (e.clientX + 12) + 'px'; t.style.top = (e.clientY + 12) + 'px';
+      t.innerHTML = `<b>${m.ym}</b><br>الخام ${m.et0Raw.toFixed(2)} · المصحح ${m.et0.toFixed(2)} <span dir="ltr">± ${m.unc.toFixed(2)}</span>`; };
+    r.onmouseleave = () => $('tip').style.display = 'none';
+  });
+}
+
+$('csv').onclick = () => {
+  if (!last) return;
+  const head = 'date,tmax_c,tmin_c,tdew_c,rs_mj,u2_ms,et0_nasa_raw_mm,et0_corrected_mm,et0_uncertainty_mm';
+  const meta = `# site lat ${$('lat').value} lon ${$('lon').value} elev ${$('elev').value} m; ${last.resolution.description}; wind: ${last.resolution.wind}`;
+  const blob = new Blob(['﻿' + meta + '\n' + head + '\n' + last.daily.map(r => r.join(',')).join('\n')], { type: 'text/csv;charset=utf-8' });
+  const a = document.createElement('a'); a.href = URL.createObjectURL(blob);
+  a.download = `nasa_corrected_${$('lat').value}_${$('lon').value}.csv`; a.click();
+};
+</script>
+</body>
+</html>
