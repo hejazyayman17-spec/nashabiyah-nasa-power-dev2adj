@@ -1,0 +1,21 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <!-- Shared correction library for the irrigation platform (أروي مزروعاتي / FarmIrr) and GCSAR.CropModel.
+       No external packages: System.Text.Json is part of .NET 8. -->
+  <PropertyGroup>
+    <TargetFramework>net8.0</TargetFramework>
+    <Nullable>enable</Nullable>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <RootNamespace>GCSAR.ClimateCorrection</RootNamespace>
+    <AssemblyName>GCSAR.ClimateCorrection</AssemblyName>
+    <Version>0.1.0</Version>
+    <GenerateDocumentationFile>true</GenerateDocumentationFile>
+    <NoWarn>$(NoWarn);CS1591</NoWarn>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <!-- The coefficient file travels inside the DLL (offline); a newer file on disk can override it. -->
+    <EmbeddedResource Include="Data\correction_coefficients.json" LogicalName="GCSAR.ClimateCorrection.correction_coefficients.json" />
+  </ItemGroup>
+
+</Project>
