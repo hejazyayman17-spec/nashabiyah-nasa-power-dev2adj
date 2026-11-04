@@ -1,0 +1,79 @@
+[
+ {
+  "site": "Gaziantep_TR",
+  "type": "ordinary",
+  "factor": 0.6666666666666666,
+  "level": 1,
+  "wind": "default",
+  "bias_pct": 1.5,
+  "rmse": 0.61,
+  "cov1": 88,
+  "case": "LOSO ordinary factor, own cell removed"
+ },
+ {
+  "site": "Kilis_TR",
+  "type": "ordinary",
+  "factor": 0.68,
+  "level": 1,
+  "wind": "default",
+  "bias_pct": -0.6,
+  "rmse": 0.58,
+  "cov1": 88,
+  "case": "LOSO ordinary factor, own cell removed"
+ },
+ {
+  "site": "Mafraq_JO",
+  "type": "ordinary",
+  "factor": 0.6733333333333333,
+  "level": 1,
+  "wind": "default",
+  "bias_pct": 6.9,
+  "rmse": 0.7,
+  "cov1": 82,
+  "case": "LOSO ordinary factor, own cell removed"
+ },
+ {
+  "site": "Nashabiyah",
+  "type": "protected",
+  "factor": 0.65,
+  "level": 1,
+  "wind": "default",
+  "bias_pct": -11.5,
+  "rmse": 0.63,
+  "cov1": 82,
+  "case": "LOSO ordinary factor, own cell removed"
+ },
+ {
+  "site": "Aleppo",
+  "type": "exposed",
+  "factor": 1.1,
+  "level": 3,
+  "wind": "default",
+  "bias_pct": 3.7,
+  "rmse": 0.71,
+  "cov1": 71,
+  "case": "Aleppo as exposed (airport)"
+ },
+ {
+  "site": "Aleppo",
+  "type": "exposed",
+  "factor": 1.25,
+  "level": 3,
+  "wind": "default",
+  "bias_pct": 8.5,
+  "rmse": 0.86,
+  "cov1": 68,
+  "case": "Aleppo exposed, factor from Damascus airport only (LOSO)"
+ },
+ {
+  "site": "Damascus_airport",
+  "type": "exposed",
+  "factor": 0.96,
+  "level": 3,
+  "wind": "default",
+  "bias_pct": -10.8,
+  "rmse": 1.18,
+  "cov1": 50,
+  "case": "Damascus airport exposed, factor from Aleppo only (LOSO)"
+ }
+]
