@@ -114,15 +114,20 @@ GS = [  # station, Arabic, lat, lon, region, own wind coefficients valid?
     ('Aleppo', 'حلب', 36.181, 37.224, 'Euphrates', False), ('Mafraq (JO)', 'حوران (المفرق)', 32.356, 36.259, 'Yarmouk', True),
     ('Irbid (JO)', 'وادي اليرموك الأدنى (إربد)', 32.55, 35.85, 'Yarmouk', False),
 ]
+# Deir ez-Zor cell wind: GCSAR Al-Muraiyah research station 2002–2011 (scripts/gcsar_stations/fit_deir_wind.py, LOYO)
+DEIR_W = json.load(open(os.path.join(R, 'gcsar_stations', 'deir_wind_equation.json'))) if os.path.exists(os.path.join(R, 'gcsar_stations', 'deir_wind_equation.json')) else None
 for st, ar, lat, lon, reg, wind_ok in GS:
     notes = []
     if st == 'Irbid (JO)':
         notes.append('الخلية تضم وادي الأردن (متوسط ارتفاعها 149 م)؛ الصغرى على المرتفعات أدفأ')
     if st == 'Hasakah':
         notes.append('موقع مروي (الخابور): الرطوبة أعلى من ناسا حتى 6.5°م صيفًا')
-    add_cell(ar, st, lat, lon, f'{st} GSOD', reg, {v: coef(gs, st, v) for v in ('tmax', 'tmin', 'tdew')},
-             wind=coef(gs, st, 'u2') if wind_ok else None,
-             unc=unc_gsod(st, 'rmse_corr_all' if wind_ok else 'TRH_rmse_corr'), notes=notes)
+    wind, unc, ref = (coef(gs, st, 'u2') if wind_ok else None), unc_gsod(st, 'rmse_corr_all' if wind_ok else 'TRH_rmse_corr'), f'{st} GSOD'
+    if st == 'Deir ez-Zor' and DEIR_W:
+        wind, unc, ref = DEIR_W['u2'], DEIR_W['et0_rmse_mm_monthly'], f'{st} GSOD (T, Tdew) + GCSAR Al-Muraiyah 2002-2011 (wind)'
+        notes.append('الرياح من محطة المريعية البحثية (مزرعة، مترين، 2002–2011): نحو 0.47 من رياح ناسا صيفاً و0.6 شتاءً؛ تحقق بترك سنة خارجاً: انحياز ET₀ السنوي +4.5% مقابل +15.5% بالمعامل الافتراضي')
+    add_cell(ar, st, lat, lon, ref, reg, {v: coef(gs, st, v) for v in ('tmax', 'tmin', 'tdew')},
+             wind=wind, unc=unc, notes=notes)
 
 regions = [
     {'id': 'Badia', 'name_ar': 'البادية (سوريا، الأردن، العراق)', 'bbox': [32.0, 36.9, 35.2, 41.5],
