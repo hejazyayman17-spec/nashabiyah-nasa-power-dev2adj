@@ -20,6 +20,11 @@ AIRPORT_ELEV = 611
 
 # Periods with known problems in the station's compiled workbook (see docs/station_qc_ar.md)
 SHIFTED_PERIOD = ('2024-11-01', '2025-12-31')       # daily values carry the next day's date
+# Rs and sunshine come from a separate sheet that kept the true date until April 2025:
+# lag correlation with NASA is highest at 0 d for Rs/sun_h in 11/2024-04/2025 and at -1 d from 05/2025
+# (T, RH and wind are shifted over the whole SHIFTED_PERIOD). See docs/fix_comparison_ar.md.
+RADIATION_SHIFTED_FROM = '2025-05-01'
+RADIATION_COLS = ['rs_w', 'sun_h']
 # months where the compiled wind column is a gust / mean of hourly maxima, not the mean
 BAD_WIND_MONTHS = ['2024-04', '2024-07', '2024-08', '2024-09', '2024-10', '2024-11', '2024-12',
                    '2025-01', '2025-02', '2025-03', '2025-04', '2025-06', '2025-11', '2025-12']

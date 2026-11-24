@@ -48,13 +48,28 @@ def daily_from_hourly(H, offsets):
 
 
 def fix_master(M):
-    """Apply every diagnosed correction to the compiled workbook."""
+    """Apply every diagnosed correction to the compiled workbook.
+
+    Date shift: a value labelled D inside SHIFTED_PERIOD belongs to D-1. The radiation columns
+    (Rs, sunshine) are shifted only from RADIATION_SHIFTED_FROM. When a shifted value lands on a day
+    that already has an unshifted record (the day before the shifted block), the shifted value wins:
+    the record labelled with the first shifted date is the one measured on that day. The merge uses a
+    stable sort so the result does not depend on the sorting algorithm.
+    """
     M = M[['tmax', 'tmin', 'rhmax', 'rhmin', 'u10', 'rs_w', 'sun_h', 'rain']].copy()
     a, b = C.SHIFTED_PERIOD
-    m = (M.index >= a) & (M.index <= b)
-    shifted = M[m].shift(-1, freq='D')                 # value labelled D belongs to D-1
-    M = pd.concat([M[~m], shifted]).sort_index()
-    M = M[~M.index.duplicated(keep='last')]
+    in_block = lambda idx, start: (idx >= pd.Timestamp(start)) & (idx <= pd.Timestamp(b))   # noqa: E731
+
+    def shift_cols(X, cols, start):
+        m = in_block(X.index, start)
+        keep = X.loc[~m, cols]
+        moved = X.loc[m, cols].shift(-1, freq='D')          # value labelled D belongs to D-1
+        Y = pd.concat([keep, moved]).sort_index(kind='stable')
+        return Y[~Y.index.duplicated(keep='last')]           # shifted (appended last) wins
+
+    rad = [c for c in C.RADIATION_COLS if c in M]
+    other = [c for c in M.columns if c not in rad]
+    M = pd.concat([shift_cols(M, other, a), shift_cols(M, rad, C.RADIATION_SHIFTED_FROM)], axis=1)[M.columns]
     M['source'] = np.where((M.index >= pd.Timestamp(a) - pd.Timedelta(days=1)) & (M.index < pd.Timestamp(b)),
                            'workbook, date shifted -1 d', 'workbook')
     months = M.index.to_period('M').astype(str)
