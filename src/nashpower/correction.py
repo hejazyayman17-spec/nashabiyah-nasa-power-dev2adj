@@ -41,6 +41,14 @@ def airport_factors(ap, pw):
                          'Tdew': g.apply(lambda x: (x.tdew - x.T2MDEW).mean())})
 
 
+def paired_ratio(ground, nasa, by=None):
+    """Monthly ratio of means, station/NASA, computed on the same days only (both values present)."""
+    m = ground.notna() & nasa.notna()
+    g, n = ground[m], nasa[m]
+    by = g.index.month if by is None else by[m]
+    return g.groupby(by).mean() / n.groupby(by).mean()
+
+
 def manual_station_factors(st, pw, Tmax_factor):
     """Factors from the 2002-2008 manual station.
 
@@ -59,8 +67,8 @@ def manual_station_factors(st, pw, Tmax_factor):
     j = j[(r - r.rolling(31, center=True, min_periods=10).median()).abs() <= 8]   # spike filter
     g = j.groupby(j.index.month)
     f = pd.DataFrame({'Tmean': g.apply(lambda x: (x.tmean - x.Tm_na).mean()),
-                      'Rs_ratio': g.Rs.mean() / g.ALLSKY_SFC_SW_DWN.mean(),
-                      'u2_ratio_2002_2008': g.u2.mean() / g.WS2M.mean()})
+                      'Rs_ratio': paired_ratio(j.Rs, j.ALLSKY_SFC_SW_DWN),
+                      'u2_ratio_2002_2008': paired_ratio(j.u2, j.WS2M)})
     f['Tmin'] = 2 * f.Tmean - Tmax_factor
     return f
 
@@ -69,13 +77,12 @@ def wind_factor_loyo(u2_station, ws2m_nasa):
     """Monthly u2 ratio (station/NASA) with leave-one-year-out; returns daily factor series and the all-years table."""
     d = pd.concat([u2_station.rename('s'), ws2m_nasa.rename('n')], axis=1)
     k = pd.Series(np.nan, index=d.index)
-    valid = d.s.notna()
+    valid = d.s.notna() & d.n.notna()                  # pair station and NASA on the same days
     for y in d.index.year.unique():
         tr = d[valid & (d.index.year != y)]
-        km = tr.s.groupby(tr.index.month).mean() / tr.n.groupby(tr.index.month).mean()
+        km = paired_ratio(tr.s, tr.n)
         m = d.index.year == y
         k[m] = km.reindex(d.index.month[m]).values
-    al = d[valid]
-    k_all = al.s.groupby(al.index.month).mean() / al.n.groupby(al.index.month).mean()
+    k_all = paired_ratio(d.s[valid], d.n[valid])
     k = k.fillna(pd.Series(k_all.reindex(d.index.month).values, index=d.index))
     return k, k_all
