@@ -16,9 +16,10 @@ sys.path.insert(0, os.path.join(os.path.dirname(__file__), '..', '..', 'src'))
 from nashpower.fao56 import angstrom, clear_sky_radiation, es, extraterrestrial_radiation, penman_monteith   # noqa: E402
 from nashpower.harmonic import apply, fit_multiplicative                                                      # noqa: E402
 
-PLAT = os.environ.get('PLATFORM', '../syria-irrigation-platform')
+REPO = os.path.abspath(os.path.join(os.path.dirname(__file__), '..', '..'))
+PLAT = os.environ.get('PLATFORM', os.path.join(REPO, '..', 'syria-irrigation-platform'))
 LAT, ELEV, NH = 35.333, 204.0, 2
-st = pd.read_csv('data/gcsar_stations_2002_2012/daily_qc.csv', parse_dates=['date'])
+st = pd.read_csv(os.path.join(REPO, 'data', 'gcsar_stations_2002_2012', 'daily_qc.csv'), parse_dates=['date'])
 st = st[st.st == 'المريعية'].set_index('date').sort_index()
 nasa = json.load(open(os.path.join(PLAT, 'tools/station_eval/out/products.json')))['muraiyah']['nasa']
 na = pd.DataFrame.from_dict(nasa, orient='index'); na.index = pd.to_datetime(na.index)
@@ -56,6 +57,6 @@ out = {'cell': '35.5_40.0', 'station': 'Al-Muraiyah GCSAR research station 2002�
        'et0_rmse_mm_monthly': [round(float(x), 3) for x in mon.rmse_eq], 'monthly': mon.round(3).to_dict(orient='index'),
        'c_by_month': {int(k): round(float(v), 3) for k, v in pd.Series(apply(coef, np.arange(1, 366), np.ones(365), 'mult'), index=pd.date_range('2001-01-01', periods=365)).groupby(lambda t: t.month).mean().items()}}
 os.makedirs('results/gcsar_stations', exist_ok=True)
-json.dump(out, open('results/gcsar_stations/deir_wind_equation.json', 'w'), ensure_ascii=False, indent=1)
+json.dump(out, open(os.path.join(REPO, 'results', 'gcsar_stations', 'deir_wind_equation.json'), 'w'), ensure_ascii=False, indent=1)
 print(json.dumps({k: out[k] for k in ('u2', 'wind_loyo', 'et0_annual_bias_pct', 'et0_rmse_mm_monthly', 'c_by_month')}, ensure_ascii=False, indent=0))
 print(mon.round(2))

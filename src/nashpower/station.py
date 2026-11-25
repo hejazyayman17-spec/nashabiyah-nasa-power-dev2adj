@@ -39,6 +39,34 @@ HOURLY_AGG = {'tmax': ('Tmax', 'max'), 'tmin': ('Tmin', 'min'), 'rhmax': ('RHmax
               'u10': ('U', 'mean'), 'rs_w': ('Rs', 'mean'), 'sun_min': ('SUN', 'sum'), 'rain': ('P', 'sum')}
 
 
+def _true_stamps(H, offsets):
+    """Clock-corrected start time of each hourly record (stamps 01..24 -> hours 00..23 of the true day)."""
+    off = H.index.to_period('M').astype(str).map(lambda m: int(round(offsets.get(m, 0)))).astype(int)
+    return H.index - pd.to_timedelta(off.values + 1, unit='h')
+
+
+def logger_hours(H, offsets):
+    """Distinct hourly stamps per true calendar day that have at least one valid value."""
+    stamp = _true_stamps(H, offsets)
+    valid = H.notna().any(axis=1).values
+    return pd.Series(stamp.hour[valid]).groupby(stamp.normalize()[valid]).nunique().astype(int)
+
+
+def drop_partial_logger_days(M, hours):
+    """Remove workbook values on days whose hourly logger record is partial (download days).
+
+    On those days the logger holds 1-23 hours and the workbook value is an aggregate of the same
+    partial day, so sums and means (Rs, sunshine, rain, wind) and the extremes are biased.
+    """
+    lo, hi = C.PARTIAL_LOGGER_HOURS
+    days = hours.index[(hours >= lo) & (hours <= hi)]
+    M = M.copy()
+    m = M.index.isin(days)
+    M.loc[m, [c for c in VALUE_COLS if c in M]] = np.nan
+    M.loc[m, 'source'] = 'workbook dropped: partial logger day'
+    return M
+
+
 def daily_from_hourly(H, offsets, hours_required=24):
     """True-calendar-day aggregates from hourly logger data (clock corrected, stamps 01..24).
 
@@ -47,8 +75,7 @@ def daily_from_hourly(H, offsets, hours_required=24):
     23 hours bias the sums (rain, sunshine) and the 24-h mean of Rs (a missing daylight hour lowers
     it, a missing night hour raises it by 24/23).
     """
-    off = H.index.to_period('M').astype(str).map(lambda m: int(round(offsets.get(m, 0)))).astype(int)
-    stamp = H.index - pd.to_timedelta(off.values + 1, unit='h')
+    stamp = _true_stamps(H, offsets)
     day = stamp.normalize()
     hour = pd.Series(stamp.hour, index=H.index)
     g = H.groupby(day)
@@ -137,7 +164,8 @@ def build_series(H, master, monthly2026):
     raw = daily_from_hourly(H, offsets.to_dict())
     raw.loc[raw.index < C.RAIN_GAUGE_OK_FROM, 'rain'] = np.nan
     raw['source'] = 'raw logger (hourly)'
-    fixed = fix_master(master)
+    hours = logger_hours(H, offsets.to_dict())
+    fixed = drop_partial_logger_days(fix_master(master), hours)
     m26 = monthly2026[['tmax', 'tmin', 'rhmax', 'rhmin', 'u10', 'rs_w', 'sun_h', 'rain']].copy()
     m26['source'] = 'station monthly file 2026'
     out = merge_sources([raw, fixed, m26])
@@ -150,4 +178,5 @@ def build_series(H, master, monthly2026):
     out['flag_rs'] = out.index.to_period('M').astype(str).map(C.RS_LOW_MONTHS).fillna('')
     out['flag_wind'] = np.where(out.u10.isna(), 'removed', '')
     out['flag_rain'] = np.where(out.index < C.RAIN_GAUGE_OK_FROM, 'gauge faulty', '')
+    out['logger_hours'] = hours.reindex(out.index).fillna(0).astype(int)
     return out, offsets

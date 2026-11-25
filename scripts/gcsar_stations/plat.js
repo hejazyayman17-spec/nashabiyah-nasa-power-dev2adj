@@ -1,7 +1,7 @@
-const fs=require('fs'),vm=require('vm');const P='/home/claude/syria-irrigation-platform/';
+const fs=require('fs'),vm=require('vm');const path=require('path');const P=(process.env.PLATFORM||path.join(__dirname,'..','..','..','syria-irrigation-platform'))+path.sep;
 vm.runInThisContext(fs.readFileSync(P+'js/engine/correction.js','utf8'));
 const model=JSON.parse(fs.readFileSync(P+'data/correction/correction_coefficients.json','utf8')),eng=GCSAR.Correction.engine(model);
-const C=JSON.parse(fs.readFileSync('clean.json','utf8'));const PD='/home/claude/nashabiyah-nasa-power/results/statsuite/pairs/';
+const C=JSON.parse(fs.readFileSync('clean.json','utf8'));const PD=path.join(__dirname,'..','..','results','statsuite','pairs')+path.sep;
 const SITES={'المريعية':['Deir_ez-Zor',35.333,40.15,204],'المقاسم الخمسة':['Hasakah',36.5,40.75,300],'عب الخوين':['Raqqa',35.933,39.017,271],'المختارية':['Homs',34.75,36.74,487]};
 for(const [st,[pid,lat,lon,el]] of Object.entries(SITES)){
   const rows=fs.readFileSync(PD+pid+'.csv','utf8').trim().split('\n'),h=rows[0].split(',');const N={};
