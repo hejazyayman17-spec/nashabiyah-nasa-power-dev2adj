@@ -17,6 +17,7 @@ import numpy as np
 import pandas as pd
 
 sys.path.insert(0, os.path.join(os.path.dirname(__file__), '..', 'src'))
+from nashpower.qc import rolling_median_days                       # noqa: E402
 from nashpower import config as C                                     # noqa: E402
 from nashpower import io                                              # noqa: E402
 from nashpower.correction import ea_from_rh, metrics                  # noqa: E402
@@ -45,7 +46,7 @@ ms['rs'] = angstrom(ms.sun_h, N, Ra)
 jm = ms.join(io.read_power('power_nashabiyah_2002_2011.csv'), how='inner')
 jm['tm_na'] = (jm.T2M_MAX + jm.T2M_MIN) / 2
 r = jm.tmean - jm.tm_na
-jm = jm[(r - r.rolling(31, center=True, min_periods=10).median()).abs() <= 8]
+jm = jm[(r - rolling_median_days(r)).abs() <= 8]
 c_tmean = fit_additive(doy(jm.index), jm.tmean.values, jm.tm_na.values, NH)
 c_tmin = 2 * c_tmean - c_tmax                    # Tmean = (Tmax+Tmin)/2  ->  Tmin correction
 c_rs = fit_multiplicative(doy(jm.index), jm.rs.values, jm.ALLSKY_SFC_SW_DWN.values, NH)

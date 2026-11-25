@@ -14,6 +14,7 @@ import numpy as np
 import pandas as pd
 
 sys.path.insert(0, os.path.join(os.path.dirname(__file__), '..', 'src'))
+from nashpower.qc import rolling_median_days                       # noqa: E402
 from nashpower import config as C                                        # noqa: E402
 from nashpower import io                                                 # noqa: E402
 from nashpower.correction import metrics                                 # noqa: E402
@@ -54,7 +55,7 @@ S = {'Tizin': tz.join(nasa, how='inner'), 'Hama': hm.join(nasa, how='inner')}
 for k, d in S.items():                                         # outliers against NASA (robust)
     for v, nv in PAIRS[:2]:
         r = d[v] - d[nv]
-        d.loc[(r - r.rolling(31, center=True, min_periods=10).median()).abs() > 8, v] = np.nan
+        d.loc[(r - rolling_median_days(r)).abs() > 8, v] = np.nan
 
 # (1) two networks, same cell
 j = S['Tizin'][['tmax', 'tmin', 'tdew']].join(S['Hama'][['tmax', 'tmin', 'tdew']], lsuffix='_tizin', rsuffix='_hama', how='inner')
