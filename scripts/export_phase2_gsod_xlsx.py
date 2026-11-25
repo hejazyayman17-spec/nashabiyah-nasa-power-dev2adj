@@ -31,18 +31,18 @@ with pd.ExcelWriter(out, engine='openpyxl') as xw:
     S.assign(name=S.name_ar).drop(columns=['name_ar']).rename(columns={
         'name': 'المحطة', 'region': 'الإقليم', 'elev': 'ارتفاع المحطة', 'elev_cell': 'ارتفاع خلية ناسا',
         'dz_cell_minus_station': 'الفرق م', 'elev_corr_T': 'تصحيح الارتفاع °م', 'years': 'السنوات',
-        'qc_outliers': 'قيم شاذة', 'wind_ratio_year': 'نسبة الرياح (غير موثوقة)'}).round(2).to_excel(xw, 'ملخص', index=False)
+        'qc_outliers': 'قيم شاذة', 'wind_ratio_year': 'نسبة الرياح (غير موثوقة)'}).round(2).to_excel(xw, sheet_name='ملخص', index=False)
     for v, nm in (('tmax', 'العظمى'), ('tmin', 'الصغرى'), ('tdew', 'نقطة الندى'), ('u2_ratio', 'نسبة الرياح')):
         t = MO[MO.variable == v].pivot_table(index='station', columns='month', values='error_total', sort=False).round(2)
         t.index = t.index.map(AR)
-        t.to_excel(xw, f'خطأ شهري - {nm}')
-    WY.to_excel(xw, 'تجانس الرياح سنويًا')
+        t.to_excel(xw, sheet_name=f'خطأ شهري - {nm}')
+    WY.to_excel(xw, sheet_name='تجانس الرياح سنويًا')
     t = ET.pivot_table(index='station', columns='month', values='TRH_bias%_nasa', sort=False).round(1)
     t.index = t.index.map(AR)
-    t.to_excel(xw, 'انحياز ET0 حرارة ورطوبة %')
-    ET[ET.month == 'year'].assign(station=lambda x: x.station.map(AR)).round(2).to_excel(xw, 'ET0 سنوي', index=False)
-    TR.assign(station=TR.station.map(AR)).round(2).to_excel(xw, 'انتقال المعادلة الإقليمية', index=False)
-    CO.round(4).to_excel(xw, 'معاملات المعادلات', index=False)
+    t.to_excel(xw, sheet_name='انحياز ET0 حرارة ورطوبة %')
+    ET[ET.month == 'year'].assign(station=lambda x: x.station.map(AR)).round(2).to_excel(xw, sheet_name='ET0 سنوي', index=False)
+    TR.assign(station=TR.station.map(AR)).round(2).to_excel(xw, sheet_name='انتقال المعادلة الإقليمية', index=False)
+    CO.round(4).to_excel(xw, sheet_name='معاملات المعادلات', index=False)
     for ws in xw.book.worksheets:
         ws.sheet_view.rightToLeft = True
         for col in ws.columns:
