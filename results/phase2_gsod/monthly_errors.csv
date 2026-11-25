@@ -10,7 +10,7 @@ Palmyra,Badia,tmax,8,1.456,1.042,0.414
 Palmyra,Badia,tmax,9,1.123,1.042,0.081
 Palmyra,Badia,tmax,10,0.562,1.042,-0.48
 Palmyra,Badia,tmax,11,0.301,1.042,-0.741
-Palmyra,Badia,tmax,12,-0.365,1.042,-1.407
+Palmyra,Badia,tmax,12,-0.388,1.042,-1.43
 Palmyra,Badia,tmin,1,1.708,1.042,0.667
 Palmyra,Badia,tmin,2,2.515,1.042,1.473
 Palmyra,Badia,tmin,3,2.795,1.042,1.753
@@ -157,7 +157,7 @@ Rutbah (IQ),Badia,tmax,11,0.511,0.659,-0.149
 Rutbah (IQ),Badia,tmax,12,0.667,0.659,0.008
 Rutbah (IQ),Badia,tmin,1,1.815,0.659,1.156
 Rutbah (IQ),Badia,tmin,2,2.469,0.659,1.81
-Rutbah (IQ),Badia,tmin,3,2.718,0.659,2.059
+Rutbah (IQ),Badia,tmin,3,2.693,0.659,2.034
 Rutbah (IQ),Badia,tmin,4,2.57,0.659,1.911
 Rutbah (IQ),Badia,tmin,5,2.229,0.659,1.57
 Rutbah (IQ),Badia,tmin,6,2.498,0.659,1.839
@@ -250,18 +250,18 @@ Hasakah,Jazira,tmax,8,-0.114,0.427,-0.541
 Hasakah,Jazira,tmax,9,-0.062,0.427,-0.489
 Hasakah,Jazira,tmax,10,0.067,0.427,-0.36
 Hasakah,Jazira,tmax,11,0.247,0.427,-0.18
-Hasakah,Jazira,tmax,12,-0.083,0.427,-0.51
+Hasakah,Jazira,tmax,12,-0.111,0.427,-0.538
 Hasakah,Jazira,tmin,1,1.249,0.427,0.821
 Hasakah,Jazira,tmin,2,1.586,0.427,1.158
 Hasakah,Jazira,tmin,3,1.068,0.427,0.641
 Hasakah,Jazira,tmin,4,0.789,0.427,0.362
-Hasakah,Jazira,tmin,5,0.324,0.427,-0.103
-Hasakah,Jazira,tmin,6,0.084,0.427,-0.343
-Hasakah,Jazira,tmin,7,-0.685,0.427,-1.112
-Hasakah,Jazira,tmin,8,-1.075,0.427,-1.503
+Hasakah,Jazira,tmin,5,0.287,0.427,-0.14
+Hasakah,Jazira,tmin,6,-0.148,0.427,-0.575
+Hasakah,Jazira,tmin,7,-0.715,0.427,-1.142
+Hasakah,Jazira,tmin,8,-1.136,0.427,-1.563
 Hasakah,Jazira,tmin,9,-1.46,0.427,-1.888
 Hasakah,Jazira,tmin,10,-2.145,0.427,-2.572
-Hasakah,Jazira,tmin,11,-1.456,0.427,-1.883
+Hasakah,Jazira,tmin,11,-1.493,0.427,-1.92
 Hasakah,Jazira,tmin,12,-0.016,0.427,-0.443
 Hasakah,Jazira,tdew,1,2.953,0.118,2.834
 Hasakah,Jazira,tdew,2,2.592,0.118,2.474
@@ -350,7 +350,7 @@ Sanliurfa (TR),Jazira,tmax,12,0.897,-0.074,0.971
 Sanliurfa (TR),Jazira,tmin,1,3.292,-0.074,3.366
 Sanliurfa (TR),Jazira,tmin,2,3.037,-0.074,3.111
 Sanliurfa (TR),Jazira,tmin,3,2.88,-0.074,2.953
-Sanliurfa (TR),Jazira,tmin,4,2.727,-0.074,2.801
+Sanliurfa (TR),Jazira,tmin,4,2.715,-0.074,2.788
 Sanliurfa (TR),Jazira,tmin,5,2.682,-0.074,2.755
 Sanliurfa (TR),Jazira,tmin,6,2.816,-0.074,2.889
 Sanliurfa (TR),Jazira,tmin,7,2.203,-0.074,2.276
@@ -480,7 +480,7 @@ Kilis (TR),North,u2_ratio,10,0.611,,
 Kilis (TR),North,u2_ratio,11,0.497,,
 Kilis (TR),North,u2_ratio,12,0.485,,
 Aleppo,North,tmax,1,-1.11,-0.067,-1.043
-Aleppo,North,tmax,2,-0.828,-0.067,-0.761
+Aleppo,North,tmax,2,-0.841,-0.067,-0.774
 Aleppo,North,tmax,3,-0.926,-0.067,-0.859
 Aleppo,North,tmax,4,-0.683,-0.067,-0.616
 Aleppo,North,tmax,5,-0.092,-0.067,-0.025
@@ -582,7 +582,7 @@ Irbid (JO),Yarmouk,tmax,4,-5.035,-3.056,-1.979
 Irbid (JO),Yarmouk,tmax,5,-5.653,-3.056,-2.597
 Irbid (JO),Yarmouk,tmax,6,-6.595,-3.056,-3.54
 Irbid (JO),Yarmouk,tmax,7,-6.882,-3.056,-3.826
-Irbid (JO),Yarmouk,tmax,8,-6.9,-3.056,-3.844
+Irbid (JO),Yarmouk,tmax,8,-6.889,-3.056,-3.833
 Irbid (JO),Yarmouk,tmax,9,-6.251,-3.056,-3.195
 Irbid (JO),Yarmouk,tmax,10,-5.345,-3.056,-2.289
 Irbid (JO),Yarmouk,tmax,11,-4.729,-3.056,-1.673
@@ -638,7 +638,7 @@ H4 Ruwaished (JO),Badia,tmax,12,-0.082,0.117,-0.198
 H4 Ruwaished (JO),Badia,tmin,1,0.947,0.117,0.83
 H4 Ruwaished (JO),Badia,tmin,2,1.578,0.117,1.461
 H4 Ruwaished (JO),Badia,tmin,3,1.712,0.117,1.595
-H4 Ruwaished (JO),Badia,tmin,4,1.545,0.117,1.428
+H4 Ruwaished (JO),Badia,tmin,4,1.532,0.117,1.415
 H4 Ruwaished (JO),Badia,tmin,5,1.264,0.117,1.147
 H4 Ruwaished (JO),Badia,tmin,6,1.012,0.117,0.896
 H4 Ruwaished (JO),Badia,tmin,7,0.9,0.117,0.783
@@ -687,7 +687,7 @@ Prince Hasan (JO),Badia,tmin,1,0.968,-0.081,1.049
 Prince Hasan (JO),Badia,tmin,2,1.32,-0.081,1.401
 Prince Hasan (JO),Badia,tmin,3,1.597,-0.081,1.678
 Prince Hasan (JO),Badia,tmin,4,1.809,-0.081,1.89
-Prince Hasan (JO),Badia,tmin,5,1.8,-0.081,1.881
+Prince Hasan (JO),Badia,tmin,5,1.792,-0.081,1.873
 Prince Hasan (JO),Badia,tmin,6,1.956,-0.081,2.037
 Prince Hasan (JO),Badia,tmin,7,2.095,-0.081,2.176
 Prince Hasan (JO),Badia,tmin,8,1.613,-0.081,1.693
