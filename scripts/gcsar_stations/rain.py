@@ -1,7 +1,11 @@
 """Rain products vs the GCSAR research-station records 2002–2012 (rain year 1 Sep–31 Aug).
 Products are those already fetched for the nearest reference point (tools/rain_eval): a first pass; distance noted."""
 import json, math, collections, statistics as S
-P = json.load(open('/home/claude/syria-irrigation-platform/tools/rain_eval/out/products.json'))
+import os as _os
+_REPO = _os.path.abspath(_os.path.join(_os.path.dirname(__file__), '..', '..'))
+PLAT = _os.environ.get('PLATFORM', _os.path.join(_REPO, '..', 'syria-irrigation-platform'))
+PD = _os.path.join(_REPO, 'results', 'statsuite', 'pairs') + _os.sep
+P = json.load(open(_os.path.join(PLAT, 'tools', 'rain_eval', 'out', 'products.json')))
 C = json.load(open('clean.json'))
 PAIR = {'المريعية': 'deirezzor', 'عب الخوين': 'raqqa', 'المقاسم الخمسة': 'hasakah', 'المختارية': 'homs', 'خان أرنبة': 'quneitra'}
 def rykey(d): y, m = int(d[:4]), int(d[5:7]); return y if m >= 9 else y - 1

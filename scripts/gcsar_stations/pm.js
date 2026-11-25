@@ -1,5 +1,5 @@
 // Indicative FAO-56 PM from station data with Tmean only (Tmax = Tmin = Tmean → es underestimated), RHmean (RH_b), Rs from sunshine (Angström 0.25/0.50), station wind taken as 2 m.
-const fs=require('fs'),vm=require('vm');vm.runInThisContext(fs.readFileSync('/home/claude/syria-irrigation-platform/js/engine/fao56.js','utf8'));const F=GCSAR.Fao56;
+const fs=require('fs'),vm=require('vm');const path=require('path');const P=(process.env.PLATFORM||path.join(__dirname,'..','..','..','syria-irrigation-platform'))+path.sep;vm.runInThisContext(fs.readFileSync(P+'js/engine/fao56.js','utf8'));const F=GCSAR.Fao56;
 const C=JSON.parse(fs.readFileSync('clean.json','utf8'));const SITES={'المريعية':[35.333,204],'المقاسم الخمسة':[36.5,300],'عب الخوين':[36.03,271],'المختارية':[34.75,487],'تيزين':[35.08,307],'صربايا':[36.2,295],'النشابية':[33.5,620]};
 for(const [st,[lat,el]] of Object.entries(SITES)){let a=0,b=0,c=0,n=0;
   for(const x of C){if(x.st!==st||[x.t,x.rh_b,x.sun,x.u,x.et_pen,x.epan].some(v=>v==null))continue;

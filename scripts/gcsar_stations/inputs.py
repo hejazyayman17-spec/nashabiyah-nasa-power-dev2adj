@@ -1,6 +1,10 @@
 """NASA POWER inputs (research-repo pairs, same NASA cell) vs GCSAR research-station daily records 2002–2011."""
 import json, csv, math, collections, statistics as S, datetime as dt
-C = json.load(open('clean.json')); PD = '/home/claude/nashabiyah-nasa-power/results/statsuite/pairs/'
+import os as _os
+_REPO = _os.path.abspath(_os.path.join(_os.path.dirname(__file__), '..', '..'))
+PLAT = _os.environ.get('PLATFORM', _os.path.join(_REPO, '..', 'syria-irrigation-platform'))
+PD = _os.path.join(_REPO, 'results', 'statsuite', 'pairs') + _os.sep
+C = json.load(open('clean.json'))
 PAIR = {'المريعية': ('Deir_ez-Zor', 35.333), 'المقاسم الخمسة': ('Hasakah', 36.5), 'عب الخوين': ('Raqqa', 36.03), 'المختارية': ('Homs', 34.75), 'خان أرنبة': ('Quneitra', 33.18)}
 e0 = lambda t: 0.6108 * math.exp(17.27 * t / (t + 237.3))
 def Ra_N(lat, d):

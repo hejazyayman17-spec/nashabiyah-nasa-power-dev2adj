@@ -1,9 +1,13 @@
 import json, csv, collections, statistics as S, datetime as dt
+import os as _os
+_REPO = _os.path.abspath(_os.path.join(_os.path.dirname(__file__), '..', '..'))
+PLAT = _os.environ.get('PLATFORM', _os.path.join(_REPO, '..', 'syria-irrigation-platform'))
+PD = _os.path.join(_REPO, 'results', 'statsuite', 'pairs') + _os.sep
 C = json.load(open('clean.json')); R = json.load(open('raw.json'))
 by = collections.defaultdict(dict)
 for x in C: by[x['st']][x['date']] = x
 # 1) Muraiyah vs Deir ez-Zor airport (GSOD) — independent record 8 km away
-G = {r['date']: r for r in csv.DictReader(open('/home/claude/nashabiyah-nasa-power/results/statsuite/pairs/Deir_ez-Zor.csv'))}
+G = {r['date']: r for r in csv.DictReader(open(PD + 'Deir_ez-Zor.csv'))}
 yr = collections.defaultdict(list)
 for d, x in by['المريعية'].items():
     g = G.get(d)

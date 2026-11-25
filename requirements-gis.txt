@@ -1,0 +1,4 @@
+# Optional: only for scripts/gwa_wind_factor_test.py (rasterio) and scripts/tools/*.py (shapely).
+-r requirements.txt
+rasterio==1.5.2
+shapely==2.2.0

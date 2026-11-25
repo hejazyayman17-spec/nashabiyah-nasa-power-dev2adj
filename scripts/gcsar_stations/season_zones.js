@@ -1,5 +1,5 @@
 // Muraiyah & Maqasem: monthly ET0 (station), platform default wind factor vs station wind factor, and VPD → wind effect by season.
-const fs=require('fs'),vm=require('vm');const P='/home/claude/syria-irrigation-platform/';
+const fs=require('fs'),vm=require('vm');const path=require('path');const P=(process.env.PLATFORM||path.join(__dirname,'..','..','..','syria-irrigation-platform'))+path.sep;
 for(const f of ['fao56','correction'])vm.runInThisContext(fs.readFileSync(P+`js/engine/${f}.js`,'utf8'));
 const F=GCSAR.Fao56,eng=GCSAR.Correction.engine(JSON.parse(fs.readFileSync(P+'data/correction/correction_coefficients.json','utf8')));
 const PR=JSON.parse(fs.readFileSync(P+'tools/station_eval/out/products.json','utf8')),ST=JSON.parse(fs.readFileSync(P+'tools/station_eval/stations.json','utf8')).stations,C=JSON.parse(fs.readFileSync('clean.json','utf8'));
