@@ -140,40 +140,151 @@
   }
 
   /* ---------------- map ---------------- */
-  let layerGroup;
+  // Layers: base tiles (topo / satellite) · full NASA POWER grid (canvas, redrawn on move) ·
+  // regions + calibrated cells · preset sites · hover cell · selected cell + draggable marker.
+  let layerGroup, gridLayer, presetLayer, hoverRect, infoBox, canvasR;
+  const VIEW0 = [[32.2, 35.6], [37.4, 42.4]];          // Syria + calibrated surroundings
+  const GRID_MIN_ZOOM = 5;
+  function cellBounds(lat, lon) { return [[lat - Grid.dLat / 2, lon - Grid.dLon / 2], [lat + Grid.dLat / 2, lon + Grid.dLon / 2]]; }
+  function cellInfo(lat, lon) {
+    const c = Grid.centre(lat, lon);
+    const cell = MODEL.cells.find(k => Grid.sameCell(lat, lon, k.cell_lat, k.cell_lon)) || null;
+    const region = cell ? null : MODEL.regions.find(r => r.bbox && lat >= r.bbox[0] && lon >= r.bbox[1] && lat <= r.bbox[2] && lon <= r.bbox[3]) || null;
+    return { c, cell, region, level: cell ? 3 : region ? 2 : 1 };
+  }
+  const LEVEL_TXT = i => i.level === 3 ? `معادلة الخلية: ${i.cell.name_ar}` : i.level === 2 ? `معادلة إقليمية: ${i.region.name_ar.split(' (')[0]}` : 'بلا معايرة محلية — معامل رياح فقط';
+  function infoHtml(i, title) {
+    return `<div class="mi-t">${esc(title)}</div><div class="mi-c"><bdi dir="ltr">${i.c.lat.toFixed(2)}°N, ${i.c.lon.toFixed(3)}°E</bdi></div>
+      <div class="mi-l"><span class="level l${i.level}">${i.level}</span>${esc(LEVEL_TXT(i))}</div>`;
+  }
+  function mapBtn(html, title, onClick) {
+    const b = L.DomUtil.create('a', 'map-btn'); b.href = '#'; b.role = 'button'; b.title = title; b.setAttribute('aria-label', title); b.innerHTML = html;
+    L.DomEvent.on(b, 'click', e => { L.DomEvent.stop(e); onClick(b); });
+    return b;
+  }
+  const ICON = {
+    home: '<svg viewBox="0 0 24 24"><path d="M3 11l9-7 9 7M5 10v10h14V10"/></svg>',
+    full: '<svg viewBox="0 0 24 24"><path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"/></svg>',
+    loc: '<svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3"/></svg>',
+  };
+  function toggleFull(force) {
+    const box = $('mapWrap'), on = force != null ? force : !box.classList.contains('full');
+    box.classList.toggle('full', on); document.body.classList.toggle('map-open', on);
+    setTimeout(() => { S.map.invalidateSize(); if (on) S.map.getContainer().focus(); }, 60);
+  }
+  function setScroll(on) { on ? S.map.scrollWheelZoom.enable() : S.map.scrollWheelZoom.disable(); $('mapWrap').classList.toggle('scroll-on', on); }
+  function pickPoint(lat, lon, fetchElev) {
+    $('lat').value = lat.toFixed(4); $('lon').value = lon.toFixed(4);
+    pre.value = 'custom'; onSiteChange(false);
+    if (fetchElev) $('elevBtn').click();
+  }
   function initMap() {
     if (!window.L) { $('map').innerHTML = '<p class="hint" style="padding:12px">تعذّر تحميل الخريطة؛ أدخل الإحداثيات يدويًا.</p>'; return; }
-    S.map = L.map('map', { zoomControl: true, attributionControl: true, scrollWheelZoom: false }).setView([34.8, 38.3], 6);
-    L.tileLayer('https://server.arcgisonline.com/ArcGIS/rest/services/World_Topo_Map/MapServer/tile/{z}/{y}/{x}', { maxZoom: 13, attribution: 'Tiles &copy; Esri' }).addTo(S.map);
+    S.map = L.map('map', { zoomControl: true, attributionControl: true, scrollWheelZoom: false, minZoom: 4, maxZoom: 13, keyboard: true, zoomSnap: 0.25, zoomDelta: 0.5 });
+    S.map.fitBounds(VIEW0);
+    canvasR = L.canvas({ padding: 0.3 });
+    const topo = L.tileLayer('https://server.arcgisonline.com/ArcGIS/rest/services/World_Topo_Map/MapServer/tile/{z}/{y}/{x}', { maxZoom: 13, attribution: 'Tiles &copy; Esri' }).addTo(S.map);
+    const sat = L.layerGroup([
+      L.tileLayer('https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/tile/{z}/{y}/{x}', { maxZoom: 13, attribution: 'Imagery &copy; Esri, Maxar' }),
+      L.tileLayer('https://server.arcgisonline.com/ArcGIS/rest/services/Reference/World_Boundaries_and_Places/MapServer/tile/{z}/{y}/{x}', { maxZoom: 13 }),
+    ]);
+    gridLayer = L.layerGroup().addTo(S.map);
     layerGroup = L.layerGroup().addTo(S.map);
+    presetLayer = L.layerGroup().addTo(S.map);
+    L.control.layers({ 'طبوغرافية': topo, 'قمر صناعي': sat },
+      { 'شبكة خلايا ناسا': gridLayer, 'الخلايا المعايرة والأقاليم': layerGroup, 'المواقع الجاهزة': presetLayer },
+      { position: 'topright', collapsed: true }).addTo(S.map);
+
+    // tool buttons: reset view · full screen · my location
+    const Tools = L.Control.extend({ options: { position: 'topleft' }, onAdd() {
+      const d = L.DomUtil.create('div', 'leaflet-bar map-tools');
+      d.append(mapBtn(ICON.home, 'عرض سوريا كاملة', () => S.map.fitBounds(VIEW0)),
+        mapBtn(ICON.full, 'تكبير الخريطة / إغلاق', () => toggleFull()),
+        mapBtn(ICON.loc, 'موقعي الحالي', b => {
+          if (!navigator.geolocation) return;
+          b.classList.add('busy');
+          navigator.geolocation.getCurrentPosition(p => { b.classList.remove('busy'); pickPoint(p.coords.latitude, p.coords.longitude, true); S.map.setView([p.coords.latitude, p.coords.longitude], 9); },
+            () => { b.classList.remove('busy'); $('elevStatus').textContent = 'تعذّر تحديد موقعك'; }, { timeout: 8000 });
+        }));
+      L.DomEvent.disableClickPropagation(d); return d;
+    } });
+    new Tools().addTo(S.map);
+
+    // info box (hover / selected cell)
+    const Info = L.Control.extend({ options: { position: 'bottomleft' }, onAdd() {
+      infoBox = L.DomUtil.create('div', 'map-info'); infoBox.setAttribute('aria-live', 'polite'); return infoBox; } });
+    new Info().addTo(S.map);
+
+    hoverRect = L.rectangle([[0, 0], [0, 0]], { renderer: canvasR, interactive: false, weight: 1.5, fillOpacity: .12, opacity: 0 }).addTo(S.map);
     drawMapLayers();
-    S.map.on('click', e => {
-      $('lat').value = e.latlng.lat.toFixed(4); $('lon').value = e.latlng.lng.toFixed(4);
-      pre.value = 'custom'; onSiteChange(false);
+    S.map.on('moveend zoomend overlayadd', drawGrid);
+    S.map.on('mousemove', e => {
+      const i = cellInfo(e.latlng.lat, e.latlng.lng);
+      hoverRect.setBounds(cellBounds(i.c.lat, i.c.lon)).setStyle({ opacity: .9, color: css('--ink'), fillColor: css('--ink') });
+      infoBox.innerHTML = infoHtml(i, 'انقر لاختيار هذه الخلية'); infoBox.classList.add('on');
     });
+    S.map.on('mouseout', () => { hoverRect.setStyle({ opacity: 0, fillOpacity: 0 }); showSelectedInfo(); setScroll(false); });
+    S.map.on('mouseover', () => hoverRect.setStyle({ fillOpacity: .12 }));
+    S.map.on('click', e => { setScroll(true); pickPoint(e.latlng.lat, e.latlng.lng, true); });
+    S.map.on('focus', () => setScroll(true));
+    S.map.on('blur', () => setScroll(false));
+    document.addEventListener('keydown', e => { if (e.key === 'Escape' && $('mapWrap').classList.contains('full')) toggleFull(false); });
+    $('mapBackdrop').addEventListener('click', () => toggleFull(false));
   }
-  function cellBounds(lat, lon) { return [[lat - 0.25, lon - 0.3125], [lat + 0.25, lon + 0.3125]]; }
+  function drawGrid() {
+    if (!gridLayer || !S.map.hasLayer(gridLayer)) return;
+    gridLayer.clearLayers();
+    const z = S.map.getZoom();
+    if (z < GRID_MIN_ZOOM) return;
+    const b = S.map.getBounds().pad(0.2), hl = Grid.dLat / 2, hn = Grid.dLon / 2;
+    const s = b.getSouth(), n = b.getNorth(), w = b.getWest(), e = b.getEast();
+    const opt = { renderer: canvasR, interactive: false, color: css('--grid'), weight: z >= 8 ? 1 : .8, opacity: z >= 8 ? .75 : .6 };
+    const lines = [];
+    for (let la = Math.ceil((s - hl) / Grid.dLat) * Grid.dLat + hl; la <= n; la += Grid.dLat) lines.push([[la, w], [la, e]]);
+    for (let lo = Math.ceil((w - hn) / Grid.dLon) * Grid.dLon + hn; lo <= e; lo += Grid.dLon) lines.push([[s, lo], [n, lo]]);
+    L.polyline(lines, opt).addTo(gridLayer);
+  }
   function drawMapLayers() {
     if (!layerGroup) return;
-    layerGroup.clearLayers();
-    const corr = css('--corr'), raw = css('--raw');
+    layerGroup.clearLayers(); presetLayer.clearLayers();
+    const corr = css('--corr'), reg = css('--reg');
     for (const r of MODEL.regions) {
-      const b = r.bbox; L.rectangle([[b[0], b[1]], [b[2], b[3]]], { color: '#6f8a3a', weight: 1.2, dashArray: '5 4', fill: false, interactive: false }).addTo(layerGroup);
+      const bb = r.bbox;
+      L.rectangle([[bb[0], bb[1]], [bb[2], bb[3]]], { color: reg, weight: 1.4, dashArray: '6 4', fillColor: reg, fillOpacity: .05, interactive: false }).addTo(layerGroup);
+      L.tooltip({ permanent: true, direction: 'center', className: 'region-label', interactive: false })
+        .setLatLng([bb[2] - 0.22, (bb[1] + bb[3]) / 2]).setContent(esc(r.name_ar.split(' (')[0])).addTo(layerGroup);
     }
     for (const c of MODEL.cells)
-      L.rectangle(cellBounds(c.cell_lat, c.cell_lon), { color: corr, weight: 1, fillColor: corr, fillOpacity: .22 })
-        .bindTooltip(c.name_ar, { direction: 'top' }).addTo(layerGroup);
-    S.cellRect = null;
+      L.rectangle(cellBounds(c.cell_lat, c.cell_lon), { color: corr, weight: 1.6, fillColor: corr, fillOpacity: .14, interactive: false }).addTo(layerGroup);
+    PRESETS.forEach((p, i) => {
+      L.circleMarker([p[1], p[2]], { radius: 4, color: '#fff', weight: 1.5, fillColor: css('--stn'), fillOpacity: 1, bubblingMouseEvents: false })
+        .bindTooltip(esc(p[0]), { direction: 'top', offset: [0, -4] })
+        .on('click', () => { pre.value = String(i); applyPreset(i); setScroll(true); })
+        .addTo(presetLayer);
+    });
+    drawGrid();
+    if (S.cellRect) { S.cellRect.remove(); S.cellRect = null; }
     const s = readSite();
     if (Number.isFinite(s.lat) && Number.isFinite(s.lon)) placeMarker(s.lat, s.lon);
   }
+  function showSelectedInfo() {
+    if (!infoBox) return;
+    const s = readSite();
+    if (!Number.isFinite(s.lat) || !Number.isFinite(s.lon)) { infoBox.classList.remove('on'); return; }
+    infoBox.innerHTML = infoHtml(cellInfo(s.lat, s.lon), 'الخلية المختارة'); infoBox.classList.add('on');
+  }
   function placeMarker(lat, lon) {
     if (!S.map) return;
-    const c = Grid.centre(lat, lon);
-    if (S.cellRect) S.cellRect.remove();
-    S.cellRect = L.rectangle(cellBounds(c.lat, c.lon), { color: css('--raw'), weight: 2, fill: false, interactive: false }).addTo(S.map);
-    if (!S.marker) S.marker = L.circleMarker([lat, lon], { radius: 6, color: '#fff', weight: 2, fillColor: css('--raw'), fillOpacity: 1 }).addTo(S.map);
-    else S.marker.setLatLng([lat, lon]).setStyle({ fillColor: css('--raw') });
+    const c = Grid.centre(lat, lon), raw = css('--raw');
+    if (!S.cellRect) S.cellRect = L.rectangle(cellBounds(c.lat, c.lon), { color: raw, weight: 3, fillColor: raw, fillOpacity: .10, interactive: false }).addTo(S.map);
+    else S.cellRect.setBounds(cellBounds(c.lat, c.lon)).setStyle({ color: raw, fillColor: raw });
+    if (!S.marker) {
+      S.marker = L.marker([lat, lon], { draggable: true, keyboard: true, title: 'اسحب لتغيير الموقع', zIndexOffset: 1000,
+        icon: L.divIcon({ className: 'pin', html: '<span></span>', iconSize: [22, 22], iconAnchor: [11, 11] }) }).addTo(S.map);
+      S.marker.on('drag', e => { const g = Grid.centre(e.latlng.lat, e.latlng.lng); S.cellRect.setBounds(cellBounds(g.lat, g.lon)); });
+      S.marker.on('dragend', e => { const p = e.target.getLatLng(); pickPoint(p.lat, p.lng, true); });
+    } else S.marker.setLatLng([lat, lon]);
+    showSelectedInfo();
   }
 
   /* ---------------- data source tabs ---------------- */
