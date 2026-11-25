@@ -6,7 +6,7 @@ import numpy as np
 import pandas as pd
 
 sys.path.insert(0, os.path.join(os.path.dirname(__file__), '..', 'src'))
-from nashpower.qc import rolling_median_days                        # noqa: E402
+from nashpower.qc import rolling_median_days, rolling_median_source                        # noqa: E402
 from nashpower.station import daily_from_hourly, merge_sources      # noqa: E402
 
 
@@ -20,6 +20,29 @@ def test_rolling_window_is_calendar_days_not_rows():
     assert (med[:12] == 0).all() and (med[12:] == 10).all()
     row_med = r.rolling(31, center=True, min_periods=10).median()
     assert (row_med != med).any()
+
+
+def test_sparse_days_still_get_a_reference_median():
+    # dense June data in several years, plus isolated June days 2001 with one gross spike
+    idx = pd.DatetimeIndex([])
+    for y in (1998, 1999, 2000):
+        idx = idx.append(pd.date_range(f'{y}-06-01', periods=30))
+    iso = pd.DatetimeIndex(['2001-06-02', '2001-06-20', '2001-07-25'])
+    r = pd.Series(0.0, index=idx.append(iso))
+    r[pd.Timestamp('2001-06-02')] = 11.0
+    med = rolling_median_days(r, days=31, min_periods=10)
+    assert med[r.notna()].notna().all()                      # no day is left unchecked
+    assert abs(r[pd.Timestamp('2001-06-02')] - med[pd.Timestamp('2001-06-02')]) > 8
+    src = rolling_median_source(r)
+    assert src[pd.Timestamp('2001-06-02')] == 'month climatology'
+    assert src[pd.Timestamp('1999-06-15')] == '31D'
+
+
+def test_wider_window_before_climatology():
+    idx = pd.date_range('2020-01-01', periods=60, freq='4D')    # ~8 values per 31 days, ~23 per 91
+    r = pd.Series(np.arange(60) * 0.01, index=idx)
+    med = rolling_median_days(r)
+    assert med.notna().all() and (rolling_median_source(r) == '91D').all()
 
 
 def test_rolling_requires_datetime_index():
