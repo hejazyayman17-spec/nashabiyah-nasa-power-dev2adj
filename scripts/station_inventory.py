@@ -135,11 +135,11 @@ GUIDE = pd.DataFrame([
 
 path = os.path.join(OUT, 'station_inventory_ar.xlsx')
 with pd.ExcelWriter(path, engine='openpyxl') as xw:
-    S.to_excel(xw, 'المحطات', index=False)
-    B.to_excel(xw, 'حسب الحوض')
-    Z.to_excel(xw, 'حسب منطقة الاستقرار')
-    GAPS.to_excel(xw, 'الفجوات', index=False)
-    GUIDE.to_excel(xw, 'دليل', index=False)
+    S.to_excel(xw, sheet_name='المحطات', index=False)
+    B.to_excel(xw, sheet_name='حسب الحوض')
+    Z.to_excel(xw, sheet_name='حسب منطقة الاستقرار')
+    GAPS.to_excel(xw, sheet_name='الفجوات', index=False)
+    GUIDE.to_excel(xw, sheet_name='دليل', index=False)
     from openpyxl.styles import Alignment, Font, PatternFill
     for ws in xw.book.worksheets:
         ws.sheet_view.rightToLeft = True
