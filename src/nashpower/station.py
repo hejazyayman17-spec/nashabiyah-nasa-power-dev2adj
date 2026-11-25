@@ -35,16 +35,30 @@ def logger_clock_offset(H, threshold=30):
     return pd.Series(rows, name='clock_offset_h')
 
 
-def daily_from_hourly(H, offsets):
-    """True-calendar-day aggregates from hourly logger data (clock corrected, stamps 01..24)."""
+HOURLY_AGG = {'tmax': ('Tmax', 'max'), 'tmin': ('Tmin', 'min'), 'rhmax': ('RHmax', 'max'), 'rhmin': ('RHmin', 'min'),
+              'u10': ('U', 'mean'), 'rs_w': ('Rs', 'mean'), 'sun_min': ('SUN', 'sum'), 'rain': ('P', 'sum')}
+
+
+def daily_from_hourly(H, offsets, hours_required=24):
+    """True-calendar-day aggregates from hourly logger data (clock corrected, stamps 01..24).
+
+    A daily value is kept only when the day has `hours_required` distinct hourly stamps with a valid
+    value for that variable. Counting rows (size) would accept duplicated stamps or empty rows, and
+    23 hours bias the sums (rain, sunshine) and the 24-h mean of Rs (a missing daylight hour lowers
+    it, a missing night hour raises it by 24/23).
+    """
     off = H.index.to_period('M').astype(str).map(lambda m: int(round(offsets.get(m, 0)))).astype(int)
-    day = (H.index - pd.to_timedelta(off.values + 1, unit='h')).normalize()
+    stamp = H.index - pd.to_timedelta(off.values + 1, unit='h')
+    day = stamp.normalize()
+    hour = pd.Series(stamp.hour, index=H.index)
     g = H.groupby(day)
-    D = g.agg(tmax=('Tmax', 'max'), tmin=('Tmin', 'min'), rhmax=('RHmax', 'max'), rhmin=('RHmin', 'min'),
-              u10=('U', 'mean'), rs_w=('Rs', 'mean'), sun_min=('SUN', 'sum'), rain=('P', 'sum'), n_hours=('T', 'size'))
-    D = D[D.n_hours >= 23]
+    D = g.agg(**{k: v for k, v in HOURLY_AGG.items()})
+    for k, (col, _) in HOURLY_AGG.items():
+        n_valid = hour[H[col].notna()].groupby(day[H[col].notna()]).nunique().reindex(D.index).fillna(0)
+        D.loc[n_valid < hours_required, k] = np.nan
+    D = D.dropna(how='all')
     D['sun_h'] = D.pop('sun_min') / 60
-    return D.drop(columns='n_hours')
+    return D
 
 
 def fix_master(M):
@@ -70,13 +84,52 @@ def fix_master(M):
     rad = [c for c in C.RADIATION_COLS if c in M]
     other = [c for c in M.columns if c not in rad]
     M = pd.concat([shift_cols(M, other, a), shift_cols(M, rad, C.RADIATION_SHIFTED_FROM)], axis=1)[M.columns]
-    M['source'] = np.where((M.index >= pd.Timestamp(a) - pd.Timedelta(days=1)) & (M.index < pd.Timestamp(b)),
-                           'workbook, date shifted -1 d', 'workbook')
+    day0 = pd.Timestamp(a) - pd.Timedelta(days=1)
+    rad0 = pd.Timestamp(C.RADIATION_SHIFTED_FROM) - pd.Timedelta(days=1)
+    M['source'] = 'workbook'
+    M.loc[(M.index >= day0) & (M.index < pd.Timestamp(b)), 'source'] = 'workbook, date shifted -1 d'
+    M.loc[(M.index >= day0) & (M.index < rad0), 'source'] = 'workbook, date shifted -1 d except Rs/sunshine'
     months = M.index.to_period('M').astype(str)
     M.loc[months.isin(C.BAD_WIND_MONTHS), 'u10'] = np.nan
     M.loc[(M.index >= C.FAKE_SUNSHINE[0]) & (M.index <= C.FAKE_SUNSHINE[1]), 'sun_h'] = np.nan
     M.loc[M.index < C.RAIN_GAUGE_OK_FROM, 'rain'] = np.nan
     return M
+
+
+VALUE_COLS = ['tmax', 'tmin', 'rhmax', 'rhmin', 'u10', 'rs_w', 'sun_h', 'rain']
+
+
+def merge_sources(layers):
+    """Fill each value from the first layer that has it and label the row with every layer used.
+
+    `combine_first` alone keeps the source label of the first layer even when some values of that day
+    were filled from a lower-priority layer. Here the label lists all contributing layers in priority
+    order, and `source_cols` names the variables taken from the secondary layers.
+    """
+    idx = layers[0].index
+    for L in layers[1:]:
+        idx = idx.union(L.index)
+    out = pd.DataFrame(index=idx, columns=VALUE_COLS, dtype=float)
+    prov = pd.DataFrame(index=idx, columns=VALUE_COLS, dtype=object)
+    for L in layers:
+        L = L.reindex(idx)
+        for c in VALUE_COLS:
+            if c not in L:
+                continue
+            fill = out[c].isna() & L[c].notna()
+            out.loc[fill, c] = L.loc[fill, c]
+            prov.loc[fill, c] = L.loc[fill, 'source']
+    first = pd.Series(np.nan, index=idx, dtype=object)
+    for L in layers:                                   # label of rows without any value
+        first = first.fillna(L['source'].reindex(idx))
+    src, detail = [], []
+    for t, row in prov.iterrows():
+        used = list(dict.fromkeys(v for v in row.values if isinstance(v, str)))
+        src.append(' + '.join(used) if used else first[t])
+        detail.append('; '.join(f"{c} from {v}" for c, v in row.items() if isinstance(v, str) and len(used) > 1 and v != used[0]))
+    out['source'] = src
+    out['source_cols'] = detail
+    return out
 
 
 def build_series(H, master, monthly2026):
@@ -87,7 +140,7 @@ def build_series(H, master, monthly2026):
     fixed = fix_master(master)
     m26 = monthly2026[['tmax', 'tmin', 'rhmax', 'rhmin', 'u10', 'rs_w', 'sun_h', 'rain']].copy()
     m26['source'] = 'station monthly file 2026'
-    out = raw.combine_first(fixed).combine_first(m26)
+    out = merge_sources([raw, fixed, m26])
     out = out.loc['2024-01-01':]
     cols = ['tmax', 'tmin', 'rhmax', 'rhmin', 'u10', 'rs_w', 'sun_h']
     out.loc[out.index.isin(pd.to_datetime(C.BAD_DAYS)), cols] = np.nan

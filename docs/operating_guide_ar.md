@@ -174,8 +174,13 @@ app/tools/parity_test.js             يتحقق من تطابق المحرك م�
 pip install -r requirements.txt
 python scripts/run_phase1.py               # السلسلة اليومية والمعاملات الشهرية والتحقق
 python scripts/harmonic_equations.py       # معادلات أيام السنة
-python scripts/export_coefficients_json.py # ملف المعاملات للمنصة
+python scripts/phase2_met_stations.py      # محطات الأرصاد (المرحلة الثانية)
+python scripts/phase2_gsod_stations.py     # محطات GSOD والأقاليم
+python scripts/phase2_hama_cell.py         # خلية حماة
+python scripts/statsuite_export.py         # الحزمة الإحصائية ونطاق عدم اليقين
+python scripts/export_coefficients_json.py # ملف المعاملات للمنصة (بعد كل ما سبق، لأنه يقرأ نتائجها)
 python app/tools/build_model.py            # تحديث معاملات التطبيق
+python scripts/make_parity_cases.py        # حالات التطابق، عند تغير المعاملات
 node app/tools/parity_test.js              # تطابق المحرك مع ‎.NET (يجب: failures 0، ومثال FAO 18 = 3.88)
 python -m pytest tests                     # اختبارات Python
 ```

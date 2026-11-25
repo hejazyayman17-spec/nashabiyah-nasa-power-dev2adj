@@ -3,6 +3,7 @@ import numpy as np
 import pandas as pd
 
 from . import config as C
+from .qc import rolling_median_days
 from .fao56 import angstrom, ea_from_rh, es, extraterrestrial_radiation, tdew_from_ea
 
 
@@ -64,7 +65,7 @@ def manual_station_factors(st, pw, Tmax_factor):
     j = st.join(pw, how='inner')
     j['Tm_na'] = (j.T2M_MAX + j.T2M_MIN) / 2
     r = j.tmean - j.Tm_na
-    j = j[(r - r.rolling(31, center=True, min_periods=10).median()).abs() <= 8]   # spike filter
+    j = j[(r - rolling_median_days(r)).abs() <= 8]   # spike filter
     g = j.groupby(j.index.month)
     f = pd.DataFrame({'Tmean': g.apply(lambda x: (x.tmean - x.Tm_na).mean()),
                       'Rs_ratio': paired_ratio(j.Rs, j.ALLSKY_SFC_SW_DWN),

@@ -17,6 +17,7 @@ import numpy as np
 import pandas as pd
 
 sys.path.insert(0, os.path.join(os.path.dirname(__file__), '..', 'src'))
+from nashpower.qc import rolling_median_days                       # noqa: E402
 from nashpower import config as C                                          # noqa: E402
 from nashpower import io                                                   # noqa: E402
 from nashpower import io_phase2 as P                                       # noqa: E402
@@ -39,7 +40,7 @@ def qc(st, nasa):
     st.loc[bad, ['Tmax', 'Tmin']] = np.nan
     for v in ('Tmax', 'Tmin'):
         r = st[v] - nasa[NASA[v]].reindex(st.index)
-        st.loc[(r - r.rolling(31, center=True, min_periods=10).median()).abs() > 8, v] = np.nan
+        st.loc[(r - rolling_median_days(r)).abs() > 8, v] = np.nan
     if 'Tdew' in st:
         st.loc[st.Tdew > st.Tmin + 3, 'Tdew'] = np.nan
     return st

@@ -13,6 +13,7 @@ import numpy as np
 import pandas as pd
 
 sys.path.insert(0, os.path.join(os.path.dirname(__file__), '..', 'src'))
+from nashpower.qc import rolling_median_days                       # noqa: E402
 from nashpower import config as C                                   # noqa: E402
 from nashpower import io                                            # noqa: E402
 from nashpower.correction import metrics                            # noqa: E402
@@ -60,7 +61,7 @@ def load(sid):
     nout = 0
     for v, nv in PAIRS[:2]:
         r = d[v] - d[nv]
-        o = (r - r.rolling(31, center=True, min_periods=10).median()).abs() > 8
+        o = (r - rolling_median_days(r)).abs() > 8
         d.loc[o, v] = np.nan
         nout += int(o.sum())
     d.loc[(d.u10 < 0) | (d.u10 > 25), 'u10'] = np.nan

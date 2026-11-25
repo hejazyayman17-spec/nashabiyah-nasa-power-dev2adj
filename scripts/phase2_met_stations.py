@@ -18,6 +18,7 @@ import numpy as np
 import pandas as pd
 
 sys.path.insert(0, os.path.join(os.path.dirname(__file__), '..', 'src'))
+from nashpower.qc import rolling_median_days                       # noqa: E402
 from nashpower import config as C                                       # noqa: E402
 from nashpower import io                                                # noqa: E402
 from nashpower import io_phase2 as P                                    # noqa: E402
@@ -51,7 +52,7 @@ def qc(d):
     n_out = 0
     for v, nv in (('tmax', 'T2M_MAX'), ('tmin', 'T2M_MIN')):
         r = d[v] - d[nv]
-        o = (r - r.rolling(31, center=True, min_periods=10).median()).abs() > 8
+        o = (r - rolling_median_days(r)).abs() > 8
         d.loc[o, v] = np.nan
         n_out += int(o.sum())
     return d, int(bad.sum()), int(badrh.sum()), n_out
